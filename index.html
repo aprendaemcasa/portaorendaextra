@@ -122,12 +122,11 @@
             Pagamento seguro • Acesso na hora • 7 dias de garantia
         </p>
 
-        <!-- CONTADOR INFORMATIVO: reinicia automaticamente e não indica prazo de encerramento -->
-        <div class="max-w-md mx-auto mt-8 rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-4 text-center">
-            <p class="text-red-300 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Oferta especial por R$ 9,90</p>
-            <div class="my-2 text-4xl sm:text-5xl font-black text-white tabular-nums" id="offer-countdown" role="timer" aria-live="off">15:00</div>
-            <p class="text-slate-300 text-xs sm:text-sm">Esta oferta especial está disponível por apenas R$ 9,90. Aproveite para conhecer o guia e conferir tudo o que está incluído.</p>
-            <p class="mt-2 text-slate-500 text-[10px] sm:text-xs"></p>
+        <!-- DESTAQUE DA CONDIÇÃO PROMOCIONAL: sem prazo ou vagas fictícias -->
+        <div class="max-w-md mx-auto mt-8 rounded-xl border border-yellow-400/40 bg-yellow-400/10 px-4 py-4 text-center">
+            <p class="text-yellow-300 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Condição especial de lançamento</p>
+            <p class="my-2 text-3xl sm:text-4xl font-black text-white">R$ 9,90</p>
+            <p class="text-slate-300 text-xs sm:text-sm">Garanta seu acesso ao guia por esse valor e comece a estudar hoje. Acesso online, imediato e no seu ritmo.</p>
         </div>
     </section>
 
@@ -372,25 +371,6 @@
 
     <script>
         lucide.createIcons();
-
-        // Contador visual transparente: reinicia a cada 15 minutos e não altera o preço.
-        (function () {
-            var el = document.getElementById('offer-countdown');
-            if (!el) return;
-            var duration = 15 * 60;
-            var remaining = duration;
-            function render() {
-                var minutes = Math.floor(remaining / 60);
-                var seconds = remaining % 60;
-                el.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
-            }
-            render();
-            window.setInterval(function () {
-                remaining -= 1;
-                if (remaining < 0) remaining = duration;
-                render();
-            }, 1000);
-        })();
 
         // Esconde a seção de avaliações se nenhum print carregar
         window.addEventListener('load', function () {
