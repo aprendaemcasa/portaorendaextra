@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia de Portão Eletrônico do Zero | Aprenda a instalar e resolver</title>
-    <meta name="description" content="+50 videoaulas e PDFs para aprender portão eletrônico do zero. Acesso imediato por R$ 9,90.">
+    <title>Guia de Portão Eletrônico do Zero | Para quem nunca mexeu com portão</title>
+    <meta name="description" content="Nunca mexeu com portão eletrônico? Comece do zero com +50 videoaulas e PDFs, passo a passo. Acesso imediato por R$ 9,90 e 7 dias de garantia.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Meta Pixel -->
@@ -69,35 +69,7 @@
             50% { transform: scale(1.03); }
         }
 
-        .promo-box {
-            position: relative;
-            overflow: hidden;
-            border: 2px solid #facc15;
-            background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
-            color: #111827;
-            box-shadow: 0 0 0 5px rgba(250, 204, 21, .13), 0 14px 40px rgba(245, 158, 11, .22);
-            animation: promo-glow 2s ease-in-out infinite;
-        }
-        @keyframes promo-glow {
-            0%, 100% { box-shadow: 0 0 0 5px rgba(250, 204, 21, .13), 0 14px 40px rgba(245, 158, 11, .22); }
-            50% { box-shadow: 0 0 0 9px rgba(250, 204, 21, .20), 0 18px 48px rgba(245, 158, 11, .34); }
-        }
-        .promo-box #promo-label { color: #422006; }
-        .promo-box #promo-countdown {
-            display: inline-block;
-            min-width: 190px;
-            padding: 5px 18px;
-            border-radius: 12px;
-            background: #111827;
-            color: #facc15;
-            font-family: 'Oswald', sans-serif;
-            letter-spacing: .06em;
-            text-shadow: 0 0 18px rgba(250, 204, 21, .35);
-        }
-        .promo-box .promo-support { color: #422006; }
-        .promo-box #promo-price { color: #111827; }
         @media (prefers-reduced-motion: reduce) {
-            .promo-box { animation: none; }
             .pulse { animation: none; }
         }
 
@@ -116,7 +88,7 @@
     <section class="px-4 pt-14 pb-16 md:pt-24 md:pb-24 text-center max-w-5xl mx-auto">
         <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-bold px-4 py-1.5 rounded-sm mb-8 uppercase tracking-widest">
             <i data-lucide="wrench" class="w-4 h-4"></i>
-            Curso prático • Do absoluto zero
+            Para quem vai começar do zero
         </div>
 
         <h1 class="text-4xl md:text-7xl font-bold leading-[1.05] mb-6">
@@ -124,7 +96,7 @@
             <span class="accent">portão eletrônico?</span>
         </h1>
         <p class="text-2xl md:text-4xl font-bold text-white mb-8" style="font-family:'Oswald',sans-serif;text-transform:uppercase">
-            Aprenda a instalar e resolver do zero
+            Comece do zero e aprenda a instalar e resolver, passo a passo
         </p>
 
         <div class="max-w-4xl mx-auto mb-10">
@@ -141,50 +113,42 @@
         </div>
 
         <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            São <strong class="text-white">+50 videoaulas e PDFs</strong> ensinando como funciona o motor, instalar portões eletrônicos e resolver problemas, tudo de forma simples e passo a passo. <strong class="text-white">Quer aprender do zero ou começar a fazer uma renda extra? Esse guia é para você!</strong>
+            Sem experiência e sem curso técnico. São <strong class="text-white">+50 videoaulas e PDFs de apoio</strong> que explicam cada peça antes de você pôr a mão: como o motor funciona, como instalar e o que olhar quando o portão trava. <strong class="text-white">Tudo em linguagem simples, no seu ritmo.</strong>
         </p>
 
         <a href="#oferta" class="btn-zap pulse inline-flex items-center justify-center gap-2 w-full sm:w-auto max-w-full font-black text-sm sm:text-lg md:text-xl leading-tight text-center py-4 sm:py-5 px-3 sm:px-10 rounded-md uppercase">
             <i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0"></i>
-            <span class="sm:hidden">QUERO COMEÇAR AGORA</span>
-            <span class="hidden sm:inline">SIM! QUERO ME TORNAR UM INSTALADOR AGORA</span>
+            <span class="sm:hidden">QUERO COMEÇAR DO ZERO</span>
+            <span class="hidden sm:inline">QUERO COMEÇAR DO ZERO POR R$ 9,90</span>
         </a>
         <p class="mt-5 text-slate-400 text-sm flex items-center justify-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i>
-            Pagamento seguro • Acesso na hora • 7 dias de garantia
+            R$ 9,90 • Acesso na hora • 7 dias de garantia
         </p>
-
-        <!-- CONTADOR REGRESSIVO DA OFERTA -->
-        <div class="promo-box max-w-lg mx-auto mt-10 rounded-2xl px-5 py-6 sm:px-8 sm:py-7 text-center">
-            <div class="inline-flex items-center gap-2 rounded-full bg-black/10 px-3 py-1 text-[11px] sm:text-xs font-black uppercase tracking-widest mb-3"><i data-lucide="timer" class="w-4 h-4"></i> Oferta por tempo limitado</div>
-            <p id="promo-label" class="text-xs sm:text-sm font-black uppercase tracking-wide">O preço promocional termina em:</p>
-            <div id="promo-countdown" class="my-3 text-5xl sm:text-6xl font-black tabular-nums" role="timer" aria-live="off">15:00</div>
-            <p class="promo-support text-xs sm:text-sm font-semibold">Garanta o acesso enquanto o contador estiver ativo.</p>
-            <p class="mt-4 text-sm font-bold uppercase">Preço promocional: <strong id="promo-price" class="text-3xl sm:text-4xl font-black ml-1">R$ 9,90</strong></p>
-        </div>
     </section>
 
     <!-- IDENTIFICAÇÃO -->
     <section class="px-4 py-16 bg-black/40">
         <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">Esse curso é pra <span class="accent">você</span> se...</h2>
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">Esse guia é pra <span class="accent">você</span> se...</h2>
             <div class="grid md:grid-cols-3 gap-5">
                 <div class="card p-7 rounded-md">
-                    <i data-lucide="alert-octagon" class="w-9 h-9 accent mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">O portão travou</h3>
-                    <p class="text-slate-400 leading-relaxed">E você não faz ideia se é o motor, a placa, o fim de curso ou o controle. Fica refém de esperar alguém vir olhar.</p>
-                </div>
-                <div class="card p-7 rounded-md">
                     <i data-lucide="hand" class="w-9 h-9 accent mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Nunca mexeu com isso</h3>
-                    <p class="text-slate-400 leading-relaxed">Sem curso técnico, sem experiência. Você quer começar do básico, entendendo cada peça antes de pôr a mão.</p>
+                    <h3 class="text-xl font-bold mb-2">Nunca mexeu com portão</h3>
+                    <p class="text-slate-400 leading-relaxed">Sem curso técnico e sem experiência. Você quer começar do básico, entendendo cada peça antes de pôr a mão.</p>
                 </div>
                 <div class="card p-7 rounded-md">
                     <i data-lucide="hammer" class="w-9 h-9 accent mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Quer aprender um serviço prático</h3>
-                    <p class="text-slate-400 leading-relaxed">Portão eletrônico tem em todo bairro. Saber instalar e fazer manutenção é uma habilidade útil pra você, pra família e pra quem pedir ajuda.</p>
+                    <h3 class="text-xl font-bold mb-2">Quer aprender um serviço do zero</h3>
+                    <p class="text-slate-400 leading-relaxed">Portão eletrônico tem em todo bairro. Saber instalar e fazer manutenção é útil pra você, pra família e pra quem pedir ajuda.</p>
+                </div>
+                <div class="card p-7 rounded-md">
+                    <i data-lucide="alert-octagon" class="w-9 h-9 accent mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Já ficou na mão com portão travado</h3>
+                    <p class="text-slate-400 leading-relaxed">E não sabia se era o motor, a placa, o fim de curso ou o controle. Quer entender o que olhar primeiro.</p>
                 </div>
             </div>
+            <p class="text-center text-sm text-slate-500 mt-8 max-w-2xl mx-auto">Se você já instala portões há anos, esse guia vai parecer básico. Ele foi feito para quem está começando.</p>
         </div>
     </section>
 
@@ -193,10 +157,10 @@
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-10">
                 <span class="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-extrabold uppercase tracking-widest px-4 py-2 mb-5">
-                    <i data-lucide="zap" class="w-4 h-4"></i> Comece pelo básico
+                    <i data-lucide="zap" class="w-4 h-4"></i> Começando do zero
                 </span>
-                <h2 class="text-3xl md:text-5xl font-bold mb-4">O que você consegue <span class="accent">começar a aprender</span> já na primeira hora</h2>
-                <p class="text-slate-300 max-w-2xl mx-auto">Você não precisa dominar tudo de uma vez. As aulas começam pelos fundamentos para ajudar você a entender o sistema antes de avançar para a instalação e a manutenção.</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Por onde você <span class="accent">começa</span></h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Você não precisa saber nada antes. As primeiras aulas mostram o básico, para você entender o sistema antes de partir para a instalação e a manutenção.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-5">
@@ -226,7 +190,7 @@
                 </div>
             </div>
 
-            <p class="text-center text-xs text-slate-500 mt-7">Você aprende no seu ritmo, com explicações simples e práticas. Tudo para ganhar confiança e dar seus primeiros passos no mundo dos portões eletrônicos!</p>
+            <p class="text-center text-xs text-slate-500 mt-7">Você aprende no seu ritmo, com explicações simples, e pode rever cada aula quantas vezes quiser.</p>
         </div>
     </section>
 
@@ -291,7 +255,7 @@
     <section class="px-4 py-20 bg-black/40">
         <div class="max-w-5xl mx-auto">
             <h2 class="text-3xl md:text-5xl font-bold text-center mb-4">Como <span class="accent">funciona</span></h2>
-            <p class="text-slate-400 text-center mb-12 max-w-xl mx-auto">Simples e rápido. Em poucos minutos você já está assistindo à primeira aula.</p>
+            <p class="text-slate-400 text-center mb-12 max-w-xl mx-auto">Do clique à primeira aula, sem complicação.</p>
 
             <div class="grid md:grid-cols-3 gap-5">
                 <div class="card p-7 rounded-md text-center">
@@ -300,7 +264,7 @@
                     </div>
                     <p class="text-xs font-bold accent uppercase mb-1">Passo 1</p>
                     <h3 class="text-lg font-bold mb-2">Clica no botão verde</h3>
-                    <p class="text-slate-400 text-sm">Você vai para o checkout seguro e paga R$ 9,90.</p>
+                    <p class="text-slate-400 text-sm">Você vai para o checkout seguro, preenche seus dados e paga R$ 9,90.</p>
                 </div>
                 <div class="card p-7 rounded-md text-center">
                     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-yellow-400/15 flex items-center justify-center">
@@ -308,7 +272,7 @@
                     </div>
                     <p class="text-xs font-bold accent uppercase mb-1">Passo 2</p>
                     <h3 class="text-lg font-bold mb-2">Recebe o acesso na hora</h3>
-                    <p class="text-slate-400 text-sm">Assim que o pagamento é confirmado, o acesso às videoaulas e PDFs é liberado.</p>
+                    <p class="text-slate-400 text-sm">Assim que o pagamento é confirmado, o acesso às videoaulas e PDFs chega no e-mail e no WhatsApp que você informou.</p>
                 </div>
                 <div class="card p-7 rounded-md text-center">
                     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-yellow-400/15 flex items-center justify-center">
@@ -340,7 +304,7 @@
                 <figure class="card rounded-xl p-3 md:p-4"><img src="depoimento3.jpg.webp" alt="Depoimento de aluno sobre o curso" class="w-full h-auto rounded-lg" loading="lazy"></figure>
                 <figure class="card rounded-xl p-3 md:p-4"><img src="depoimento4.jpg.webp?v=e13aab3" alt="Depoimento de aluno sobre o curso" class="w-full h-auto rounded-lg" loading="lazy"></figure>
             </div>
-            <p class="text-xs text-slate-500 text-center mt-7">Este guia entrega o caminho exato, mas o resultado final depende da sua execução. O lucro é proporcional à sua dedicação e à quantidade de serviços que você decidir realizar.</p>
+            <p class="text-xs text-slate-500 text-center mt-7">Relatos enviados por alunos. Cada pessoa aprende no seu ritmo, e o que você vai fazer com o que aprendeu depende da sua prática.</p>
         </div>
     </section>
 
@@ -369,11 +333,20 @@
                     </div>
                 </div>
 
+                <div class="rounded-md bg-slate-800/50 border border-slate-700 p-5 mb-6 text-left">
+                    <p class="font-black uppercase text-sm mb-3 flex items-center gap-2"><i data-lucide="clipboard-list" class="w-5 h-5 accent shrink-0"></i> O que você vai ver no checkout</p>
+                    <ul class="text-slate-300 text-sm space-y-2 leading-relaxed">
+                        <li>✅ O valor do guia: <strong class="text-white">R$ 9,90</strong>.</li>
+                        <li>✅ Campos para nome, e-mail, CPF e WhatsApp. É para onde o seu acesso é enviado.</li>
+                        <li>✅ Dois materiais extras opcionais: o Guia de Defeitos e Soluções e o Kit Orçamento do Instalador. Você só paga por eles se marcar.</li>
+                    </ul>
+                </div>
+
                 <div class="rounded-md border-2 border-dashed border-green-500/60 bg-green-500/5 p-5 mb-10 text-left flex gap-4">
                     <i data-lucide="shield-check" class="w-10 h-10 text-green-400 shrink-0"></i>
                     <div>
                         <p class="font-black text-green-400 uppercase text-sm mb-1">Garantia de 7 dias</p>
-                        <p class="text-slate-300 text-sm leading-relaxed">Se não gostar do conteúdo, é só pedir o reembolso em até 7 dias após a compra. Você recebe 100% do valor de volta.</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">Assista, veja se o jeito de ensinar serve pra você. Se não gostar, é só pedir o reembolso em até 7 dias após a compra e você recebe 100% do valor de volta.</p>
                     </div>
                 </div>
                 <div class="text-center">
@@ -383,8 +356,8 @@
                     <p id="offer-price" class="text-5xl font-black accent mb-6">R$ 9,90</p>
                     <a href="https://pay.wiapy.com/K1NwkQ77Vnod" class="js-checkout btn-zap inline-flex items-center justify-center gap-2 w-full max-w-full font-black text-sm sm:text-lg leading-tight text-center py-4 sm:py-5 px-3 sm:px-8 rounded-md uppercase">
                         <i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0"></i>
-                        <span class="sm:hidden">QUERO COMEÇAR AGORA</span>
-                        <span class="hidden sm:inline">SIM! QUERO ME TORNAR UM INSTALADOR AGORA</span>
+                        <span class="sm:hidden">QUERO MEU ACESSO • R$ 9,90</span>
+                        <span class="hidden sm:inline">QUERO MEU ACESSO POR R$ 9,90</span>
                     </a>
                     <p class="text-slate-500 text-xs mt-4">Pagamento processado com segurança</p>
                 </div>
@@ -399,24 +372,36 @@
 
             <div class="space-y-3">
                 <details class="card rounded-md p-5">
-                    <summary class="flex justify-between items-center cursor-pointer font-bold">Preciso ter experiência?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
-                    <p class="text-slate-400 mt-3">Não. O curso começa do básico, explicando os tipos de portão, os componentes e as ferramentas antes de qualquer instalação.</p>
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Nunca mexi com portão. Vou conseguir acompanhar?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Sim. O guia começa do zero: primeiro os tipos de portão, as peças e as ferramentas, e só depois a instalação e a manutenção. Você pode pausar e rever cada aula.</p>
                 </details>
                 <details class="card rounded-md p-5">
-                    <summary class="flex justify-between items-center cursor-pointer font-bold">Como eu recebo o curso?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
-                    <p class="text-slate-400 mt-3">Logo depois que o pagamento é confirmado, o acesso às videoaulas e aos PDFs é liberado. Confira também seu e-mail.</p>
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Preciso ter ferramentas para começar?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Não para assistir. O PDF de checklist mostra as ferramentas e os materiais usados nesse serviço, para você saber o que vai precisar quando for pôr a mão.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Quanto custa? Tem mensalidade?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">O guia custa R$ 9,90 e o acesso é vitalício, sem mensalidade.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">O que o checkout pede?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Nome, e-mail, CPF e WhatsApp, para liberar e enviar o seu acesso. No checkout também aparecem dois extras opcionais (Guia de Defeitos e Soluções e Kit Orçamento do Instalador). Eles só entram no valor se você marcar.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Como eu recebo o guia?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Logo depois que o pagamento é confirmado, o acesso às videoaulas e aos PDFs é liberado e enviado para o e-mail e o WhatsApp que você colocou no checkout. Se não achar, olhe também a caixa de spam.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Dá pra assistir pelo celular?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Sim. É 100% online: você assiste pelo celular ou pelo computador, no seu horário, quantas vezes quiser.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Dá pra ganhar dinheiro com isso?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">O guia ensina o serviço. Portão eletrônico tem em todo bairro, mas não prometemos ganhos: isso depende da sua prática e de quantos serviços você decidir fazer.</p>
                 </details>
                 <details class="card rounded-md p-5">
                     <summary class="flex justify-between items-center cursor-pointer font-bold">E se eu não gostar?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
-                    <p class="text-slate-400 mt-3">Você tem 7 dias de garantia. Se não gostar, pede o reembolso e recebe o valor de volta.</p>
-                </details>
-                <details class="card rounded-md p-5">
-                    <summary class="flex justify-between items-center cursor-pointer font-bold">É presencial?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
-                    <p class="text-slate-400 mt-3">Não. É 100% online: você assiste pelo celular ou computador, no seu horário, quantas vezes quiser.</p>
-                </details>
-                <details class="card rounded-md p-5">
-                    <summary class="flex justify-between items-center cursor-pointer font-bold">O acesso expira?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
-                    <p class="text-slate-400 mt-3">Não. O acesso é vitalício.</p>
+                    <p class="text-slate-400 mt-3">Você tem 7 dias de garantia. Se não gostar, pede o reembolso e recebe 100% do valor de volta.</p>
                 </details>
             </div>
         </div>
@@ -424,12 +409,12 @@
 
     <!-- CTA FINAL -->
     <section class="px-4 py-20 text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl md:text-5xl font-bold mb-6">O próximo portão que travar <br><span class="accent">você já vai saber o que fazer</span></h2>
-        <p class="text-slate-400 text-lg mb-10">Acesso imediato por R$ 9,90, com 7 dias de garantia.</p>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">Nunca mexeu com portão? <br><span class="accent">Comece hoje, do zero.</span></h2>
+        <p class="text-slate-400 text-lg mb-10">R$ 9,90, acesso na hora e 7 dias de garantia. Se não gostar, você pede o dinheiro de volta.</p>
         <a href="https://pay.wiapy.com/K1NwkQ77Vnod" class="js-checkout btn-zap inline-flex items-center justify-center gap-2 w-full sm:w-auto max-w-full font-black text-sm sm:text-lg md:text-xl leading-tight text-center py-4 sm:py-5 px-3 sm:px-10 rounded-md uppercase">
             <i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0"></i>
-            <span class="sm:hidden">QUERO COMEÇAR AGORA</span>
-            <span class="hidden sm:inline">SIM! QUERO ME TORNAR UM INSTALADOR AGORA</span>
+            <span class="sm:hidden">QUERO COMEÇAR DO ZERO</span>
+            <span class="hidden sm:inline">QUERO COMEÇAR DO ZERO POR R$ 9,90</span>
         </a>
     </section>
 
@@ -448,53 +433,6 @@
 
     <script>
         lucide.createIcons();
-
-        // Contador de 15 minutos por visitante. O prazo não reinicia ao atualizar a página.
-        (function () {
-            var DURATION_MS = 15 * 60 * 1000;
-            var STORAGE_KEY = 'portaorendaextra_promo_deadline_v1';
-            var deadline;
-            try {
-                deadline = Number(localStorage.getItem(STORAGE_KEY));
-                if (!deadline || !Number.isFinite(deadline)) {
-                    deadline = Date.now() + DURATION_MS;
-                    localStorage.setItem(STORAGE_KEY, String(deadline));
-                }
-            } catch (e) {
-                deadline = Date.now() + DURATION_MS;
-            }
-
-            var countdown = document.getElementById('promo-countdown');
-            var promoPrice = document.getElementById('promo-price');
-            var offerPrice = document.getElementById('offer-price');
-            var promoLabel = document.getElementById('promo-label');
-            var stickyText = document.getElementById('sticky-cta-text');
-            var normalPrice = false;
-
-            function update() {
-                var remaining = Math.max(0, deadline - Date.now());
-                if (remaining <= 0) {
-                    countdown.textContent = '00:00';
-                    promoLabel.textContent = 'Condição promocional encerrada';
-                    promoPrice.textContent = 'R$ 97,00';
-                    if (offerPrice) offerPrice.textContent = 'R$ 97,00';
-                    if (stickyText) stickyText.textContent = 'QUERO COMEÇAR AGORA • R$ 97,00';
-                    if (!normalPrice) {
-                        document.querySelectorAll('.js-checkout').forEach(function (a) {
-                            a.setAttribute('data-promo-expired', 'true');
-                        });
-                        normalPrice = true;
-                    }
-                    return;
-                }
-                var totalSeconds = Math.ceil(remaining / 1000);
-                var minutes = Math.floor(totalSeconds / 60);
-                var seconds = totalSeconds % 60;
-                countdown.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
-            }
-            update();
-            window.setInterval(update, 250);
-        })();
 
         // Esconde a seção de avaliações se nenhum print carregar
         window.addEventListener('load', function () {
