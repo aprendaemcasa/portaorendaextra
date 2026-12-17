@@ -128,6 +128,21 @@ footer{padding:28px max(5vw,16px) 110px;text-align:center;font-size:14px;color:v
 .sticky .p{font:800 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 @media(max-width:800px){.sticky{display:flex}}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9;background:#14213d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);display:none}
+
+/* versão enxuta */
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.get li{background:light-dark(#fff,#232a3b);color:var(--ink);border-radius:16px;padding:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;line-height:1.2;box-shadow:0 3px 0 rgba(20,33,61,.12)}
+.get svg{width:44px;height:44px}
+.get b{display:block;font:800 22px/1 "Barlow Condensed",Inter,sans-serif}
+.get span{font-size:14px;color:var(--mute)}
+@media(min-width:1000px){.get{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero .lead{max-width:30em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.steps li{background:rgba(255,255,255,.07);border-radius:16px;padding:14px;border-top:5px solid var(--y);font-size:15px;color:#dfe5ef;line-height:1.3}
+.steps b{display:flex;align-items:center;gap:10px;color:var(--y);font:800 24px/1 "Barlow Condensed",sans-serif;margin-bottom:6px}
+.steps b i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:#14213d;font-size:22px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bon div p{color:var(--mute)}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -139,20 +154,23 @@ fbq('init','1573290757137188');fbq('track','PageView');
 </head>
 <body>
 
-<div class="topbar"><span class="off">85% OFF</span><span>Preço de lançamento: de <s>R$ 67</s> por <b>R$ 9,90</b></span></div>
-
-<!-- LINK DE CHECKOUT: cole o link da Wiapy na linha  const CHECKOUT = ""  no script do fim da página.
-     Enquanto estiver vazio, os botões mostram um aviso e não levam a lugar nenhum. -->
+<div class="topbar"><span class="off">85% OFF</span><span>De <s>R$ 67</s> por <b>R$ 9,90</b></span></div>
 
 <section class="band hero">
  <div class="wrap">
   <div>
    <ul class="chips"><li>do zero</li><li>guia ilustrado</li><li>61 videoaulas</li></ul>
    <h1 id="h1">Nunca mexeu com portão eletrônico? Aprenda do zero, das peças ao portão funcionando</h1>
-   <p class="lead" id="lead">Um guia cheio de desenhos e 61 videoaulas que te levam em 4 etapas: conhecer as peças, entender como o portão funciona, ver como se instala e resolver os defeitos mais comuns. Não precisa saber nada antes.</p>
-   <p class="anchor">De <s>R$ 67</s> por apenas <b>R$ 9,90</b></p>
-   <a class="btn buy" href="#oferta">Quero começar do zero hoje</a>
-   <p class="small">Acesso logo após o pagamento · Garantia de 7 dias · Pix ou cartão</p>
+   <p class="lead" id="lead">Não precisa saber nada antes. Você aprende olhando desenho e vídeo.</p>
+   <ul class="get">
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#ffd21f"/><rect x="11" y="8" width="22" height="28" rx="3" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M15 15h14M15 20h14M15 25h9" stroke="#14213d" stroke-width="2" stroke-linecap="round"/></svg><div><b>Guia ilustrado</b><span>4 etapas + 20 fichas de defeito</span></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e4ecfc"/><rect x="7" y="11" width="30" height="22" rx="5" fill="#1d4ed8"/><path d="M19 17v10l9-5z" fill="#fff"/></svg><div><b>61 videoaulas</b><span>em 8 módulos, no celular</span></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#ddf2e4"/><rect x="9" y="18" width="26" height="18" rx="2" fill="#1f9d55"/><rect x="7" y="13" width="30" height="7" rx="2" fill="#157a40"/><path d="M22 13v23" stroke="#ffd21f" stroke-width="3"/></svg><div><b>3 guias bônus</b><span>destravar, fim de curso e multímetro</span></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fde2e3"/><rect x="7" y="9" width="30" height="21" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M12 16h20M12 21h14" stroke="#14213d" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="31" r="6" fill="#e5484d"/><path d="M26 36l-1 5 4-2 4 2-1-5" fill="#e5484d"/></svg><div><b>Certificado</b><span>de conclusão</span></div></li>
+   </ul>
+   <p class="anchor">Tudo por <s>R$ 67</s> <b>R$ 9,90</b></p>
+   <a class="btn buy" href="#oferta">Quero começar do zero</a>
+   <p class="small">Acesso na hora · Garantia de 7 dias · Pix ou cartão</p>
   </div>
   <div class="art" aria-hidden="true">
    <svg viewBox="0 0 560 400">
@@ -199,9 +217,13 @@ fbq('init','1573290757137188');fbq('track','PageView');
 
 <section class="band route">
  <div class="wrap">
-  <h2>Do zero ao portão funcionando, em 4 etapas</h2>
-  <p class="lead">Você não precisa ser eletricista nem ter mexido em portão antes. Cada etapa usa o que você aprendeu na anterior.</p>
-  <div class="pts" id="pts"></div>
+  <h2>4 etapas, do zero ao portão funcionando</h2>
+  <ul class="steps">
+   <li><b><i>1</i>Peças</b>Cada peça desenhada, com nome e função.</li>
+   <li><b><i>2</i>Funcionamento</b>Do controle ao motor, como tudo se liga.</li>
+   <li><b><i>3</i>Instalação</b>O motor deslizante instalado passo a passo.</li>
+   <li><b><i>4</i>Defeitos</b>20 fichas pelo sintoma, com os testes na ordem.</li>
+  </ul>
  </div>
 </section>
 
@@ -232,14 +254,11 @@ fbq('init','1573290757137188');fbq('track','PageView');
    <p class="small" style="text-align:center;margin-top:10px">Exemplo de ficha do guia</p>
   </div>
   <div>
-   <h2>Tudo explicado com desenho, para quem está começando</h2>
-   <p class="lead">Nada de apostila comprida nem palavra difícil. Cada página mostra a peça desenhada, o nome dela e o que fazer, para você abrir no celular na frente do portão.</p>
+   <h2>Desenho em toda página, para abrir no celular</h2>
    <ul class="ticks">
-    <li><b>O sintoma e as causas mais comuns,</b> para você saber por onde começar.</li>
-    <li><b>Os testes na ordem dos 4 pontos,</b> do mais simples ao mais trabalhoso.</li>
-    <li><b>Desenhos das peças,</b> para você achar cada uma no seu portão.</li>
-    <li><b>O conserto passo a passo</b> quando dá para resolver em casa.</li>
-    <li><b>Quando chamar um técnico,</b> para você não arriscar nem gastar à toa.</li>
+    <li>O defeito e as causas mais comuns.</li>
+    <li>Os testes na ordem, do mais simples ao mais trabalhoso.</li>
+    <li>O que é serviço de técnico vem marcado.</li>
    </ul>
    <a class="btn buy" href="#oferta">Quero aprender do zero</a>
   </div>
@@ -248,90 +267,30 @@ fbq('init','1573290757137188');fbq('track','PageView');
 
 <section class="band">
  <div class="wrap">
-  <h2>Na etapa 4, uma ficha para cada defeito comum</h2>
-  <p class="lead">Quando o portão fizer alguma dessas coisas, você procura a ficha e testa na ordem certa: primeiro a energia, depois o comando, o fim de curso e por último o motor.</p>
-  <div class="grid4" id="sym"></div>
-  <p class="note">Muita vez é coisa simples, como bateria do controle, disjuntor desarmado ou um ímã de fim de curso fora do lugar.</p>
- </div>
-</section>
-
-<section class="band parts">
- <div class="wrap">
-  <h2>O que tem no guia Do Zero ao Portão Funcionando</h2>
-  <p class="lead">As 4 etapas e mais uma parte de manutenção e segurança, com desenho em todas as páginas. Serve para portão deslizante, basculante e pivotante.</p>
-  <div class="plist" id="parts"></div>
-  <p class="small" style="margin:22px 0 0">Os 20 defeitos que têm ficha na etapa 4:</p>
-  <ul class="tags" id="tags" style="margin-top:10px"></ul>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap">
-  <h2>61 videoaulas para ver tudo funcionando</h2>
-  <p class="lead">O guia explica com desenho. As aulas mostram as peças, as ligações e as programações em vídeo, divididas em 8 módulos.</p>
-  <div class="mods" id="mods"></div>
- </div>
-</section>
-
-<section class="band forwho">
- <div class="wrap">
-  <h2>Este guia é para você se…</h2>
-  <ul class="ticks">
-   <li>Você nunca mexeu com portão eletrônico e quer aprender do zero.</li>
-   <li>Você quer entender como se instala um motor de portão antes de pôr a mão.</li>
-   <li>O portão da sua casa ou do prédio dá defeito e você quer saber o que está acontecendo.</li>
-   <li>Você já faz serviço de elétrica ou manutenção e quer somar portão ao que sabe.</li>
-   <li>Você prefere aprender olhando desenho do que lendo texto comprido.</li>
-  </ul>
-  <a class="btn buy" href="#oferta">Sou eu, quero começar do zero</a>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap">
-  <h2>Mais 3 guias de bônus e certificado</h2>
-  <p class="lead">Três situações que mais travam quem está começando, cada uma num guia ilustrado curto. E o certificado quando terminar.</p>
+  <h2>+ 3 guias bônus</h2>
   <div class="bonus" id="bonus"></div>
  </div>
 </section>
 
 <section class="band offer" id="oferta">
  <div class="box">
-  <h2>Tudo o que você recebe hoje</h2>
+  <h2>Você recebe hoje</h2>
   <ul id="items"></ul>
-  <p class="small" style="margin:0">Pagamento único, sem mensalidade</p>
   <p class="was">De <s>R$ 67</s> por apenas</p>
   <div class="price"><small>R$</small>9,90</div>
   <a class="btn buy" href="#oferta">Sim, quero começar do zero</a>
-  <p class="small">Pix ou cartão. Assim que o pagamento é aprovado, você recebe o acesso ao guia, aos bônus e às videoaulas.</p>
+  <p class="small">Pagamento único. Acesso enviado assim que o pagamento é aprovado.</p>
  </div>
  <div class="guar">
   <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="42" fill="#14213d"/><circle cx="45" cy="45" r="34" fill="none" stroke="#ffd21f" stroke-width="2" stroke-dasharray="4 4"/><text x="45" y="50" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#ffd21f">7</text><text x="45" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="10" fill="#fff">DIAS</text></svg>
-  <div><h3>Garantia de 7 dias</h3><p style="margin:0">Se o guia não servir para você, peça o reembolso em até 7 dias pela própria plataforma de pagamento e receba o valor de volta.</p></div>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap">
-  <div class="safe">
-   <h3>Segurança em primeiro lugar</h3>
-   <p style="margin:0">O motor e a placa trabalham ligados na rede elétrica. O guia mostra quando desligar o disjuntor antes de mexer e marca os consertos que são para técnico. Se você não se sentir seguro, chame um profissional.</p>
-  </div>
+  <div><h3>Garantia de 7 dias</h3><p style="margin:0">Não serviu para você? Peça o reembolso pela plataforma e receba o valor de volta.</p></div>
  </div>
 </section>
 
 <section class="band faq">
  <div class="wrap">
-  <h2>Perguntas frequentes</h2>
+  <h2>Dúvidas</h2>
   <div id="faq"></div>
- </div>
-</section>
-
-<section class="band final">
- <div class="wrap">
-  <h2>Comece hoje do zero e chegue ao portão funcionando</h2>
-  <p class="lead">Guia ilustrado nas 4 etapas, 61 videoaulas, 3 bônus, certificado e 7 dias de garantia, de <s>R$ 67</s> por R$ 9,90.</p>
-  <a class="btn buy" href="#oferta">Quero começar hoje</a>
  </div>
 </section>
 
@@ -342,7 +301,6 @@ fbq('init','1573290757137188');fbq('track','PageView');
 
 <script>
 {
-/* Cole aqui o link do checkout da Wiapy, por exemplo "https://pay.wiapy.com/xxxx" */
 const CHECKOUT = "https://pay.wiapy.com/K1NwkQ77Vnod";
 const $=id=>document.getElementById(id);
 
@@ -350,73 +308,34 @@ const $=id=>document.getElementById(id);
 $('bars').innerHTML=Array.from({length:14},(_,i)=>`<path d="M${92+i*22} 100V268"/>`).join('');
 $('teeth').innerHTML=Array.from({length:39},(_,i)=>`<path d="M${78+i*8} 264l2 6h3l2-6z"/>`).join('');
 
-/* variações de título por anúncio: ?h=aprender ou ?h=economia */
+/* variações de título por anúncio: ?h=trilha, instalar, defeito ou celular */
 const H={
- trilha:["Do zero ao portão funcionando: peças, funcionamento, instalação e defeitos","Quatro etapas, um guia cheio de desenhos e 61 videoaulas. Você começa sem saber nada e termina entendendo o portão por inteiro."],
- instalar:["Nunca mexeu com portão? Aprenda a instalar do zero","Veja, passo a passo e com desenho, como se instala o motor do portão deslizante: base, cremalheira, fim de curso, central e controle."],
- defeito:["Aprenda do zero e resolva o defeito do seu portão","Comece pelas peças e chegue às 20 fichas de defeito, testando na ordem certa antes de chamar o técnico."],
- celular:["Aprenda portão eletrônico do zero, pelo celular","Um guia ilustrado para abrir na frente do portão e 61 videoaulas para ver cada peça funcionando."]
+ trilha:["Do zero ao portão funcionando: peças, funcionamento, instalação e defeitos","Você começa sem saber nada e termina entendendo o portão por inteiro."],
+ instalar:["Nunca mexeu com portão? Aprenda a instalar do zero","Veja passo a passo, com desenho e vídeo, como se instala o motor do portão."],
+ defeito:["Aprenda do zero e resolva o defeito do seu portão","20 fichas de defeito com os testes na ordem certa, antes de chamar o técnico."],
+ celular:["Aprenda portão eletrônico do zero, pelo celular","Guia ilustrado para abrir na frente do portão e 61 videoaulas."]
 };
 const k=new URLSearchParams(location.search).get('h');
 if(H[k]){$('h1').textContent=H[k][0];$('lead').textContent=H[k][1]}
 
-const ic={
- power:`<circle cx="24" cy="24" r="24" fill="#fff4c7"/><path d="M27 8 14 27h9l-3 13 14-20h-9z" fill="#ffd21f" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>`,
- remote:`<circle cx="24" cy="24" r="24" fill="#e4ecfc"/><rect x="16" y="10" width="16" height="28" rx="8" fill="#2a2d34"/><circle cx="24" cy="16" r="2" fill="#e5484d"/><circle cx="20" cy="24" r="2.6" fill="#ffd21f"/><circle cx="28" cy="24" r="2.6" fill="#4a4e58"/><circle cx="20" cy="31" r="2.6" fill="#4a4e58"/><circle cx="28" cy="31" r="2.6" fill="#4a4e58"/>`,
- stop:`<circle cx="24" cy="24" r="24" fill="#fde2e3"/><rect x="10" y="18" width="16" height="12" rx="2" fill="#e5484d"/><rect x="30" y="18" width="8" height="12" rx="2" fill="#1f9d55"/>`,
- motor:`<circle cx="24" cy="24" r="24" fill="#eef0f4"/><rect x="10" y="16" width="28" height="20" rx="5" fill="#3a3f4a"/><rect x="13" y="22" width="12" height="3" rx="1.5" fill="#ffd21f"/><circle cx="18" cy="13" r="4" fill="#9aa0ac"/>`,
- sound:`<circle cx="24" cy="24" r="24" fill="#eef0f4"/><path d="M12 20h6l7-6v20l-7-6h-6z" fill="#3a3f4a"/><path d="M30 18a8 8 0 0 1 0 12M33 14a13 13 0 0 1 0 20" fill="none" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round"/>`,
- eye:`<circle cx="24" cy="24" r="24" fill="#fde2e3"/><rect x="9" y="16" width="8" height="16" rx="2" fill="#2a2d34"/><rect x="31" y="16" width="8" height="16" rx="2" fill="#2a2d34"/><path d="M17 24h14" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2"/>`,
- led:`<circle cx="24" cy="24" r="24" fill="#ddf2e4"/><rect x="10" y="14" width="28" height="20" rx="3" fill="#2f7d5b"/><circle cx="31" cy="24" r="6" fill="#e5484d" opacity=".35"/><circle cx="31" cy="24" r="3" fill="#e5484d"/><rect x="14" y="20" width="9" height="7" rx="1" fill="#1b1e24"/>`,
- breaker:`<circle cx="24" cy="24" r="24" fill="#fff4c7"/><rect x="15" y="9" width="18" height="30" rx="3" fill="#f1f2f5" stroke="#b9bfc9" stroke-width="1.5"/><rect x="20" y="15" width="8" height="16" rx="2" fill="#2a2d34"/><rect x="21" y="23" width="6" height="7" rx="1.5" fill="#e5484d"/>`
-};
-const sym=[["power","Não abre nem fecha"],["remote","Abre sozinho"],["stop","Não para no fim de curso"],["motor","Motor zumbe e não gira"],["sound","Faz barulho ou bate forte"],["eye","Fecha e volta a abrir"],["led","LED da placa piscando"],["breaker","Desarma o disjuntor"]];
-$('sym').innerHTML=sym.map(([i,t])=>`<div class="sym"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><span>${t}</span></div>`).join('');
-
-const pts=[
- ["Peças","Motor, central, capacitor, cremalheira, fim de curso, fotocélula e controle. Você aprende o nome e a função de cada uma, olhando o desenho.","etapa 1",25],
- ["Funcionamento","Como o comando sai do controle, passa pela central e faz o motor girar, e por que o portão para no lugar certo.","etapa 2",50],
- ["Instalação","Como se instala o motor do portão deslizante, passo a passo: base, cremalheira, fim de curso, central e controle.","etapa 3",75],
- ["Defeitos","20 fichas de defeito pelo sintoma, com os testes na ordem certa e o sinal de quando chamar um técnico.","etapa 4",100]
-];
-$('pts').innerHTML=pts.map(([t,d,l,w],i)=>`<div class="pt"><span class="n">${i+1}</span><h3>${t}</h3><p>${d}</p><span class="t">${l}</span><div class="bar"><i style="width:${w}%"></i></div></div>`).join('');
-
 const fs=["Tire a bateria do controle e veja se o portão para","Desligue a botoeira e veja se o defeito some","Apague e recadastre os controles no receptor","Desligue o disjuntor e olhe a placa: umidade ou peça escura"];
 $('fsteps').innerHTML=fs.map((s,i)=>{const y=258+i*48;const w=s.match(/.{1,30}(\s|$)/g)||[s];return `<circle cx="52" cy="${y}" r="12" fill="#14213d"/><text x="52" y="${y+5}" text-anchor="middle" font-weight="800" fill="#ffd21f">${i+1}</text>${w.slice(0,2).map((l,j)=>`<text x="72" y="${y+4+j*17-(w.length>1?8:0)}">${l.trim()}</text>`).join('')}`}).join('');
 
-const parts=[
- ["Etapa 1","Peças","Os 3 tipos de portão e cada peça desenhada, com o nome certo e para que serve."],
- ["Etapa 2","Funcionamento","O caminho do comando, do controle até o motor, e como o fim de curso para o portão."],
- ["Etapa 3","Instalação","A instalação do motor deslizante passo a passo, com desenho de cada fase."],
- ["Etapa 4","Defeitos","20 fichas pelo sintoma, testadas na ordem: energia, comando, fim de curso e motor."],
- ["Extra","Manutenção e segurança","Lubrificação, ajustes e o que fazer antes de abrir a tampa do motor."]
-];
-$('parts').innerHTML=parts.map(([b,t,d])=>`<div class="part"><b>${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
-const tags=["Não abre nem fecha","Abre sozinho","Fecha e volta a abrir","Não para no fim de curso","Bate forte no fim","Para no meio","Está sem força","Faz barulho","Motor zumbe e não gira","Só funciona pelo botão","Controle não funciona","Controle só funciona de perto","Pesado no manual","Desarma o disjuntor","LED da placa piscando","Fotocélula não deixa fechar","Abre devagar","Cremalheira pulando dente","Basculante desce torto","Pivotante não fecha a folha"];
-$('tags').innerHTML=tags.map(t=>`<li>${t}</li>`).join('');
-
-const mods=[["Fundamentos e funcionamento", 7], ["Tipos de portões e mecânica", 9], ["Instalação e montagem", 9], ["Centrais de comando e ligações", 9], ["Programação e controles", 7], ["Fotocélula, travas, botoeira e sinalizador", 9], ["Finais de curso", 3], ["Defeitos e diagnóstico", 8]];
-$('mods').innerHTML=mods.map(([t,n],i)=>`<div class="mod"><span>0${i+1}</span><span>${t}</span><span>${n} aulas</span></div>`).join('');
-
 const bonus=[
- ["Destravar o portão sem energia","Faltou luz com o carro na rua? Como destravar o deslizante, o basculante e o pivotante com segurança.",`<rect width="320" height="180" fill="#e9eef7"/><rect x="40" y="40" width="160" height="100" rx="3" fill="none" stroke="#5b6473" stroke-width="5"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${60+i*20} 42V138" stroke="#5b6473" stroke-width="3"/>`).join('')}<rect x="200" y="96" width="70" height="48" rx="8" fill="#3a3f4a"/><circle cx="222" cy="122" r="12" fill="#ffd21f" opacity=".6"/><circle cx="222" cy="122" r="7" fill="#c9cdd6" stroke="#2a2d34" stroke-width="1.5"/><rect x="221" y="116" width="2.4" height="12" fill="#2a2d34" transform="rotate(90 222 122)"/><g transform="translate(244 54) rotate(30)"><circle r="9" fill="#e7b24a"/><circle r="3.4" fill="#fff"/><rect x="7" y="-2.5" width="26" height="5" rx="2" fill="#e7b24a"/></g>`],
- ["Fim de curso no ponto certo","Como achar os ímãs ou as chaves e ajustar o ponto onde o portão para, sem bater e sem parar antes.",`<rect width="320" height="180" fill="#e9eef7"/><rect x="20" y="60" width="280" height="40" rx="3" fill="none" stroke="#5b6473" stroke-width="4"/><rect x="24" y="92" width="272" height="8" fill="#a7adb8"/><rect x="50" y="70" width="26" height="20" rx="3" fill="#1f9d55"/><rect x="244" y="70" width="26" height="20" rx="3" fill="#e5484d"/><g font-family="Inter,sans-serif" font-weight="800" font-size="13"><text x="63" y="56" text-anchor="middle" fill="#1f9d55">ABRE</text><text x="257" y="56" text-anchor="middle" fill="#e5484d">FECHA</text></g><rect x="130" y="108" width="62" height="44" rx="8" fill="#3a3f4a"/><rect x="146" y="104" width="30" height="10" rx="3" fill="#1b1e24"/><rect x="152" y="107" width="18" height="4" rx="2" fill="#1f9d55"/>`],
- ["Multímetro no portão: 7 testes","Os 7 testes que mais ajudam no diagnóstico: tensão na tomada, fusível, capacitor, bobina do motor e outros.",`<rect width="320" height="180" fill="#e9eef7"/><g transform="translate(120 20)"><rect width="80" height="140" rx="12" fill="#ffd21f"/><rect x="6" y="6" width="68" height="128" rx="9" fill="#2a2d34"/><rect x="13" y="14" width="54" height="30" rx="4" fill="#c8d8b4"/><text x="60" y="38" text-anchor="end" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#1b2a12">220</text><circle cx="40" cy="82" r="20" fill="#4a4e58"/><circle cx="40" cy="82" r="14" fill="#6b7180"/><path d="M40 82l-9-11" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="120" r="5" fill="#1b1e24" stroke="#9aa0ac"/><circle cx="58" cy="120" r="5" fill="#e5484d" stroke="#9aa0ac"/></g><path d="M178 140 Q230 175 262 120" stroke="#e5484d" stroke-width="3" fill="none"/><path d="M142 140 Q90 175 60 120" stroke="#1b1e24" stroke-width="3" fill="none"/>`]
+ ["Destravar o portão sem energia","Faltou luz? Abra o portão com segurança.",`<rect width="320" height="180" fill="#e9eef7"/><rect x="40" y="40" width="160" height="100" rx="3" fill="none" stroke="#5b6473" stroke-width="5"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${60+i*20} 42V138" stroke="#5b6473" stroke-width="3"/>`).join('')}<rect x="200" y="96" width="70" height="48" rx="8" fill="#3a3f4a"/><circle cx="222" cy="122" r="12" fill="#ffd21f" opacity=".6"/><circle cx="222" cy="122" r="7" fill="#c9cdd6" stroke="#2a2d34" stroke-width="1.5"/><rect x="221" y="116" width="2.4" height="12" fill="#2a2d34" transform="rotate(90 222 122)"/><g transform="translate(244 54) rotate(30)"><circle r="9" fill="#e7b24a"/><circle r="3.4" fill="#fff"/><rect x="7" y="-2.5" width="26" height="5" rx="2" fill="#e7b24a"/></g>`],
+ ["Fim de curso no ponto certo","Ajuste para o portão parar sem bater.",`<rect width="320" height="180" fill="#e9eef7"/><rect x="20" y="60" width="280" height="40" rx="3" fill="none" stroke="#5b6473" stroke-width="4"/><rect x="24" y="92" width="272" height="8" fill="#a7adb8"/><rect x="50" y="70" width="26" height="20" rx="3" fill="#1f9d55"/><rect x="244" y="70" width="26" height="20" rx="3" fill="#e5484d"/><g font-family="Inter,sans-serif" font-weight="800" font-size="13"><text x="63" y="56" text-anchor="middle" fill="#1f9d55">ABRE</text><text x="257" y="56" text-anchor="middle" fill="#e5484d">FECHA</text></g><rect x="130" y="108" width="62" height="44" rx="8" fill="#3a3f4a"/><rect x="146" y="104" width="30" height="10" rx="3" fill="#1b1e24"/><rect x="152" y="107" width="18" height="4" rx="2" fill="#1f9d55"/>`],
+ ["Multímetro no portão: 7 testes","Os testes que mais ajudam a achar o defeito.",`<rect width="320" height="180" fill="#e9eef7"/><g transform="translate(120 20)"><rect width="80" height="140" rx="12" fill="#ffd21f"/><rect x="6" y="6" width="68" height="128" rx="9" fill="#2a2d34"/><rect x="13" y="14" width="54" height="30" rx="4" fill="#c8d8b4"/><text x="60" y="38" text-anchor="end" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#1b2a12">220</text><circle cx="40" cy="82" r="20" fill="#4a4e58"/><circle cx="40" cy="82" r="14" fill="#6b7180"/><path d="M40 82l-9-11" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="120" r="5" fill="#1b1e24" stroke="#9aa0ac"/><circle cx="58" cy="120" r="5" fill="#e5484d" stroke="#9aa0ac"/></g><path d="M178 140 Q230 175 262 120" stroke="#e5484d" stroke-width="3" fill="none"/><path d="M142 140 Q90 175 60 120" stroke="#1b1e24" stroke-width="3" fill="none"/>`]
 ];
 $('bonus').innerHTML=bonus.map(([t,d,s],i)=>`<div class="bon"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg><div><span class="tag">Bônus ${i+1}</span><h3>${t}</h3><p style="margin:0">${d}</p></div></div>`).join('');
 
-const items=[["Guia ilustrado Do Zero ao Portão Funcionando, nas 4 etapas, com 20 fichas de defeito","incluído"],["61 videoaulas em 8 módulos","incluídas"],["Bônus 1: destravar o portão sem energia","incluído"],["Bônus 2: fim de curso no ponto certo","incluído"],["Bônus 3: multímetro no portão, 7 testes","incluído"],["Certificado de conclusão","incluído"],["Garantia de 7 dias","incluída"]];
+const items=[["Guia ilustrado: 4 etapas + 20 fichas de defeito","✓"],["61 videoaulas em 8 módulos","✓"],["3 guias bônus","✓"],["Certificado de conclusão","✓"],["Garantia de 7 dias","✓"]];
 $('items').innerHTML=items.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('');
 
 const faq=[
- ["Nunca mexi em portão. Consigo acompanhar?","Consegue. O guia começa do zero, mostrando cada peça desenhada, e só depois passa para funcionamento, instalação e defeitos. O que é trabalho de técnico vem marcado."],
- ["Como eu recebo?","Assim que o pagamento é aprovado, você recebe o acesso à página onde baixa o guia e os bônus em PDF e assiste às videoaulas. Abre no celular, no tablet ou no computador."],
- ["Serve para o meu portão?","O guia cobre os três tipos mais comuns em casas e prédios: deslizante, basculante e pivotante. As fichas explicam o que muda de um para o outro."],
- 
- ["Preciso ter ferramenta?","Para aprender, não. Para instalar e testar, o guia lista as ferramentas de cada etapa. Alguns testes usam multímetro, e o bônus 3 ensina a usar."],
- ["É curso com mensalidade?","Não. Você paga uma vez e o material fica com você."],
- ["Como funciona a garantia?","Você tem 7 dias. Se o guia não servir para você, pede o reembolso pela plataforma de pagamento e recebe o valor de volta."],
- ["Quais as formas de pagamento?","Pix ou cartão de crédito, no ambiente seguro da plataforma de pagamento."]
+ ["Nunca mexi em portão. Consigo?","Consegue. O guia começa pelas peças, com desenho, e o que é serviço de técnico vem marcado."],
+ ["Como recebo?","Assim que o pagamento é aprovado, você recebe o acesso a uma página com os PDFs e as videoaulas. Abre no celular."],
+ ["Serve para o meu portão?","Cobre deslizante, basculante e pivotante."],
+ ["Tem mensalidade?","Não. Você paga uma vez só."]
 ];
 $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
