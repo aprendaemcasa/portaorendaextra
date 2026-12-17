@@ -151,6 +151,13 @@ footer{padding:28px max(5vw,16px) 110px;text-align:center;font-size:14px;color:v
 .promo-p{font-weight:800;font-size:clamp(22px,5.4vw,32px);margin-top:8px;line-height:1.1}
 .promo-p s{opacity:.7;font-weight:600}
 .promo-p b{color:var(--y);font:800 clamp(46px,12vw,72px)/1 "Barlow Condensed",Inter,sans-serif;display:inline-block;vertical-align:middle;margin-left:6px}
+/* faixa do topo: fixa ao rolar, compacta e em vermelho */
+.promo{position:sticky;top:0;z-index:20;background:#d7263d;border-bottom:3px solid var(--y);padding:7px 10px;display:flex;align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.promo-k{font-size:clamp(12px,3.2vw,15px);gap:8px}
+.promo .off{font-size:clamp(16px,4.2vw,20px);padding:2px 9px;border-radius:7px}
+.promo-p{font-size:clamp(14px,3.8vw,18px);margin-top:0;white-space:nowrap}
+.promo-p s{opacity:.85}
+.promo-p b{font-size:clamp(24px,6.4vw,32px);margin-left:4px}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 /* tudo centralizado */
 .band{text-align:center}
