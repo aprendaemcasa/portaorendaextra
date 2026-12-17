@@ -129,6 +129,11 @@ footer{padding:28px max(5vw,16px) 110px;text-align:center;font-size:14px;color:v
 @media(max-width:800px){.sticky{display:flex}}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9;background:#14213d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);display:none}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1573290757137188');fbq('track','PageView');
+</script>
 </head>
 <body>
 
@@ -336,7 +341,7 @@ footer{padding:28px max(5vw,16px) 110px;text-align:center;font-size:14px;color:v
 <script>
 {
 /* Cole aqui o link do checkout da Wiapy, por exemplo "https://pay.wiapy.com/xxxx" */
-const CHECKOUT = "";
+const CHECKOUT = "https://pay.wiapy.com/K1NwkQ77Vnod";
 const $=id=>document.getElementById(id);
 
 /* desenho do portão: grades e dentes da cremalheira */
@@ -415,7 +420,13 @@ $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p>
 
 const toast=$('toast');let tt;
 document.querySelectorAll('.buy').forEach(b=>{
- if(CHECKOUT){b.href=CHECKOUT;b.target="_blank";b.rel="noopener"}
+ if(CHECKOUT){
+  // Repassa UTMs / fbclid da página para o checkout (rastreio na UTMify)
+  const u=new URL(CHECKOUT),q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(k=>{if(q.get(k))u.searchParams.set(k,q.get(k))});
+  b.href=u.toString();b.target="_blank";b.rel="noopener";
+  b.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{value:9.90,currency:'BRL'})});
+ }
  else b.addEventListener('click',e=>{if(b.closest('#oferta'))e.preventDefault();toast.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toast.style.display='none',2600)});
 });
 }
