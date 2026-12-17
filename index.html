@@ -158,7 +158,7 @@ footer{padding:28px max(5vw,16px) 110px;text-align:center;font-size:14px;color:v
 .btn{margin-left:auto;margin-right:auto}
 .chips{justify-content:center}
 .hero .wrap,.ficha .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
-.hero .art{max-width:560px;margin:0 auto}
+.hero .mock{order:-1}
 .get li{text-align:left}
 .steps li{text-align:center}.steps b{justify-content:center}
 .ticks{display:inline-block;text-align:left;max-width:30em}
@@ -171,6 +171,29 @@ details,summary{text-align:left}
 .pra-list{list-style:none;margin:18px auto 0;padding:0;max-width:520px;display:grid;gap:10px}
 .pra-list li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;font-weight:600;line-height:1.35}
 .pra-list svg{width:26px;height:26px;flex:none}
+
+/* conversão: mockup, selos de confiança, botão */
+.mock{position:relative;width:min(420px,94%);aspect-ratio:1/0.92;margin:0 auto 22px}
+.m-main{position:absolute;left:50%;top:0;width:52%;height:auto;transform:translateX(-50%) rotate(-2deg);border-radius:6px;box-shadow:0 22px 34px rgba(0,0,0,.30);z-index:3}
+.m-b{position:absolute;width:30%;height:auto;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.24)}
+.m-b1{left:1%;top:14%;transform:rotate(-11deg);z-index:1}
+.m-b3{right:1%;top:14%;transform:rotate(10deg);z-index:1}
+.m-b2{left:50%;bottom:0;transform:translateX(-50%) rotate(2deg);width:26%;z-index:4}
+.m-tag{position:absolute;z-index:5;background:var(--tagbg);color:var(--tagfg);font-weight:800;font-size:clamp(13px,3.4vw,15px);padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap}
+.m-t1{left:0;bottom:22%}.m-t2{right:0;bottom:22%}.m-t3{left:50%;top:-12px;transform:translateX(-50%)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;list-style:none;padding:0;margin:14px auto 0;font-size:14px;font-weight:700}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust svg{width:18px;height:18px;color:var(--trust)}
+.btn.buy::after{content:"→";font-size:1.15em;margin-left:10px;transition:transform .2s}
+.btn.buy:hover::after{transform:translateX(4px)}
+.btn.pulse{animation:cta 2.2s ease-in-out infinite}
+@keyframes cta{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.btn{max-width:520px;width:100%;font-size:clamp(18px,4.6vw,21px);min-height:62px}
+.launch{display:inline-block;background:var(--tagbg);color:var(--tagfg);font-weight:800;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;margin-bottom:6px}
+.box-cover{width:120px;height:auto;border-radius:5px;box-shadow:0 12px 22px rgba(0,0,0,.25);transform:rotate(-3deg);margin:0 auto 14px;display:block}
+.mid-cta{margin-top:26px}
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+:root{--tagbg:#14213d;--tagfg:#ffd21f;--trust:#1f9d55}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -192,7 +215,7 @@ fbq('init','1573290757137188');fbq('track','PageView');
   <div>
    <ul class="chips"><li>do zero</li><li>guia ilustrado</li><li>61 videoaulas</li></ul>
    <h1 id="h1">Nunca mexeu com portão eletrônico? Aprenda do zero, das peças ao portão funcionando</h1>
-   <p class="lead" id="lead">Não precisa saber nada antes. Você aprende olhando desenho e vídeo.</p>
+   <p class="lead" id="lead">Não precisa saber nada antes. Com desenho e vídeo, você conhece as peças, entende como o portão funciona, instala o motor e acha o defeito pelo sintoma.</p>
    <ul class="get">
     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#ffd21f"/><rect x="11" y="8" width="22" height="28" rx="3" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M15 15h14M15 20h14M15 25h9" stroke="#14213d" stroke-width="2" stroke-linecap="round"/></svg><div><b>Guia ilustrado</b><span>4 etapas + 20 fichas de defeito</span></div></li>
     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e4ecfc"/><rect x="7" y="11" width="30" height="22" rx="5" fill="#1d4ed8"/><path d="M19 17v10l9-5z" fill="#fff"/></svg><div><b>61 videoaulas</b><span>em 8 módulos, no celular</span></div></li>
@@ -200,49 +223,10 @@ fbq('init','1573290757137188');fbq('track','PageView');
     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fde2e3"/><rect x="7" y="9" width="30" height="21" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M12 16h20M12 21h14" stroke="#14213d" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="31" r="6" fill="#e5484d"/><path d="M26 36l-1 5 4-2 4 2-1-5" fill="#e5484d"/></svg><div><b>Certificado</b><span>de conclusão</span></div></li>
    </ul>
    <p class="anchor">Tudo por <s>R$ 67</s> <b>R$ 9,90</b></p>
-   <a class="btn buy" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero começar do zero</a>
-   <p class="small">Acesso na hora · Garantia de 7 dias · Pix ou cartão</p>
+   <a class="btn buy pulse" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero começar do zero</a>
+   <ul class="trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>Compra segura</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Acesso na hora</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Garantia de 7 dias</li></ul>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 560 400">
-    <rect x="0" y="0" width="560" height="400" rx="18" fill="#e9eef7"/>
-    <rect x="0" y="300" width="560" height="100" fill="#cfd5df"/>
-    <rect x="0" y="296" width="560" height="6" fill="#aeb6c3"/>
-    <rect x="470" y="70" width="60" height="234" fill="#e7e2d6" stroke="#d3ccbc" stroke-width="3"/>
-    <rect x="24" y="70" width="40" height="234" fill="#e7e2d6" stroke="#d3ccbc" stroke-width="3"/>
-    <g>
-     <rect x="70" y="96" width="330" height="176" rx="4" fill="none" stroke="#5b6473" stroke-width="8"/>
-     <g stroke="#5b6473" stroke-width="5" id="bars"><path d="M92 100V268"/><path d="M114 100V268"/><path d="M136 100V268"/><path d="M158 100V268"/><path d="M180 100V268"/><path d="M202 100V268"/><path d="M224 100V268"/><path d="M246 100V268"/><path d="M268 100V268"/><path d="M290 100V268"/><path d="M312 100V268"/><path d="M334 100V268"/><path d="M356 100V268"/><path d="M378 100V268"/></g>
-     <rect x="76" y="252" width="318" height="12" rx="2" fill="#a7adb8"/>
-     <g fill="#a7adb8" id="teeth"><path d="M78 264l2 6h3l2-6z"/><path d="M86 264l2 6h3l2-6z"/><path d="M94 264l2 6h3l2-6z"/><path d="M102 264l2 6h3l2-6z"/><path d="M110 264l2 6h3l2-6z"/><path d="M118 264l2 6h3l2-6z"/><path d="M126 264l2 6h3l2-6z"/><path d="M134 264l2 6h3l2-6z"/><path d="M142 264l2 6h3l2-6z"/><path d="M150 264l2 6h3l2-6z"/><path d="M158 264l2 6h3l2-6z"/><path d="M166 264l2 6h3l2-6z"/><path d="M174 264l2 6h3l2-6z"/><path d="M182 264l2 6h3l2-6z"/><path d="M190 264l2 6h3l2-6z"/><path d="M198 264l2 6h3l2-6z"/><path d="M206 264l2 6h3l2-6z"/><path d="M214 264l2 6h3l2-6z"/><path d="M222 264l2 6h3l2-6z"/><path d="M230 264l2 6h3l2-6z"/><path d="M238 264l2 6h3l2-6z"/><path d="M246 264l2 6h3l2-6z"/><path d="M254 264l2 6h3l2-6z"/><path d="M262 264l2 6h3l2-6z"/><path d="M270 264l2 6h3l2-6z"/><path d="M278 264l2 6h3l2-6z"/><path d="M286 264l2 6h3l2-6z"/><path d="M294 264l2 6h3l2-6z"/><path d="M302 264l2 6h3l2-6z"/><path d="M310 264l2 6h3l2-6z"/><path d="M318 264l2 6h3l2-6z"/><path d="M326 264l2 6h3l2-6z"/><path d="M334 264l2 6h3l2-6z"/><path d="M342 264l2 6h3l2-6z"/><path d="M350 264l2 6h3l2-6z"/><path d="M358 264l2 6h3l2-6z"/><path d="M366 264l2 6h3l2-6z"/><path d="M374 264l2 6h3l2-6z"/><path d="M382 264l2 6h3l2-6z"/></g>
-     <circle cx="110" cy="284" r="11" fill="#6e7584" stroke="#fff" stroke-width="3"/><circle cx="360" cy="284" r="11" fill="#6e7584" stroke="#fff" stroke-width="3"/>
-    </g>
-    <rect x="392" y="236" width="20" height="14" rx="3" fill="#e5484d"/>
-    <g transform="translate(370 262)">
-     <rect x="-6" y="70" width="104" height="8" rx="3" fill="#b3b8c2"/>
-     <rect x="0" y="8" width="92" height="64" rx="10" fill="#3a3f4a"/>
-     <rect x="0" y="8" width="92" height="18" rx="10" fill="#565c69"/><rect x="0" y="18" width="92" height="8" fill="#565c69"/>
-     <rect x="8" y="32" width="36" height="5" rx="2.5" fill="#ffd21f"/>
-     <circle cx="24" cy="2" r="9" fill="#9aa0ac"/><circle cx="24" cy="2" r="3.4" fill="#6e7584"/>
-     <rect x="54" y="32" width="30" height="32" rx="3" fill="#2f7d5b"/><rect x="58" y="36" width="12" height="7" rx="1" fill="#1b1e24"/><circle cx="76" cy="40" r="4" fill="#2b5fb8"/>
-    </g>
-    <path d="M460 360 C440 340 440 330 420 330" stroke="#14213d" stroke-width="3" fill="none"/>
-    <g transform="translate(490 120)"><rect width="30" height="44" rx="5" fill="#f4f5f7" stroke="#c9cdd6" stroke-width="2"/><rect x="9" y="10" width="12" height="24" rx="3" fill="#2a2d34"/><rect x="11" y="12" width="8" height="10" rx="2" fill="#1f9d55"/></g>
-    <g transform="translate(150 150) rotate(-12)"><rect width="34" height="56" rx="15" fill="#2a2d34"/><circle cx="17" cy="11" r="3" fill="#e5484d"/><circle cx="10" cy="24" r="5" fill="#ffd21f"/><circle cx="24" cy="24" r="5" fill="#4a4e58"/><circle cx="10" cy="37" r="5" fill="#4a4e58"/><circle cx="24" cy="37" r="5" fill="#4a4e58"/></g>
-    <g fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"><path d="M196 140a14 14 0 0 1 14 2"/><path d="M200 126a28 28 0 0 1 24 6"/></g>
-    <g font-family="Barlow Condensed,Inter,sans-serif" font-weight="800">
-     <g transform="translate(300 300)"><circle r="20" fill="#14213d"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd21f">1</text></g>
-     <g transform="translate(452 244)"><circle r="20" fill="#14213d"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd21f">2</text></g>
-     <g transform="translate(500 352)"><circle r="20" fill="#14213d"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd21f">3</text></g>
-     <g transform="translate(150 128)"><circle r="20" fill="#14213d"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd21f">4</text></g>
-     <path d="M300 300 Q380 280 452 244 Q520 300 500 352" fill="none" stroke="#14213d" stroke-width="3" stroke-dasharray="7 6"/>
-    </g>
-    <g font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#14213d">
-     <rect x="16" y="16" width="392" height="40" rx="10" fill="#fff"/>
-     <text x="30" y="42">1 peças · 2 funcionamento · 3 instalação · 4 defeitos</text>
-    </g>
-   </svg>
-  </div>
+  <div class="mock"><img class="m-b m-b1" src="img/capa-bonus-1.webp" alt="" width="300" height="426" loading="eager" decoding="async"><img class="m-b m-b2" src="img/capa-bonus-2.webp" alt="" width="300" height="426" loading="eager" decoding="async"><img class="m-b m-b3" src="img/capa-bonus-3.webp" alt="" width="300" height="426" loading="eager" decoding="async"><img class="m-main" src="img/capa-guia.webp" alt="Capa do guia Do Zero ao Portão Funcionando" width="560" height="794" fetchpriority="high"><span class="m-tag m-t1">▶ 61 videoaulas</span><span class="m-tag m-t2">+ 3 guias bônus</span><span class="m-tag m-t3">Guia ilustrado</span></div>
  </div>
 </section>
 
@@ -255,6 +239,7 @@ fbq('init','1573290757137188');fbq('track','PageView');
    <li><b><i>3</i>Instalação</b>O motor deslizante instalado passo a passo.</li>
    <li><b><i>4</i>Defeitos</b>20 fichas pelo sintoma, com os testes na ordem.</li>
   </ul>
+  <a class="btn buy mid-cta" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero as 4 etapas por R$ 9,90</a>
  </div>
 </section>
 
@@ -312,12 +297,15 @@ fbq('init','1573290757137188');fbq('track','PageView');
 
 <section class="band offer" id="oferta">
  <div class="box">
-  <h2>Você recebe hoje</h2>
+  <img class="box-cover" src="img/capa-guia.webp" alt="" width="560" height="794" loading="lazy">
+  <span class="launch">PREÇO DE LANÇAMENTO</span>
+  <h2>Tudo o que você recebe hoje</h2>
   <ul id="items"><li><span>Guia ilustrado: 4 etapas + 20 fichas de defeito</span><span>✓</span></li><li><span>61 videoaulas em 8 módulos</span><span>✓</span></li><li><span>3 guias bônus</span><span>✓</span></li><li><span>Certificado de conclusão</span><span>✓</span></li><li><span>Garantia de 7 dias</span><span>✓</span></li></ul>
   <p class="was">De <s>R$ 67</s> por apenas</p>
   <div class="price"><small>R$</small>9,90</div>
-  <a class="btn buy" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Sim, quero começar do zero</a>
-  <p class="small">Pagamento único. Acesso enviado assim que o pagamento é aprovado.</p>
+  <a class="btn buy pulse" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Sim, quero começar do zero</a>
+  <p class="small">Pagamento único, no Pix ou no cartão. O acesso chega assim que o pagamento é aprovado.</p>
+  <ul class="trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>Compra segura</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Acesso na hora</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Garantia de 7 dias</li></ul>
  </div>
  <div class="guar">
   <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="42" fill="#14213d"/><circle cx="45" cy="45" r="34" fill="none" stroke="#ffd21f" stroke-width="2" stroke-dasharray="4 4"/><text x="45" y="50" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#ffd21f">7</text><text x="45" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="10" fill="#fff">DIAS</text></svg>
@@ -341,9 +329,6 @@ fbq('init','1573290757137188');fbq('track','PageView');
 const CHECKOUT = "https://pay.wiapy.com/K1NwkQ77Vnod";
 const $=id=>document.getElementById(id);
 
-/* desenho do portão: grades e dentes da cremalheira */
-$('bars').innerHTML=Array.from({length:14},(_,i)=>`<path d="M${92+i*22} 100V268"/>`).join('');
-$('teeth').innerHTML=Array.from({length:39},(_,i)=>`<path d="M${78+i*8} 264l2 6h3l2-6z"/>`).join('');
 
 /* variações de título por anúncio: ?h=trilha, instalar, defeito ou celular */
 const H={
