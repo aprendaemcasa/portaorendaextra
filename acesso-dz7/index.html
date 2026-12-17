@@ -101,7 +101,9 @@
     .thumb-tag{position:absolute;right:9px;bottom:8px;color:#d8eaff;font-size:8px;letter-spacing:.12em;font-weight:800}
     .thumb.playing{background:#02060b}
     .thumb.playing:before,.thumb.playing:after,.thumb.playing .thumb-brand,.thumb.playing .thumb-copy,.thumb.playing .play-icon,.thumb.playing .thumb-tag{display:none}
-    .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+    .thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+    .thumb.playing .thumb-img{display:none}
     .lesson-actions{display:flex;align-items:center;gap:7px;margin-top:10px}
     .watch-btn,.mark-btn{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:10px;font-weight:800;transition:background .18s}
     .watch-btn{background:#f7b928;color:#191407;border-color:#f7b928;flex:1}
@@ -182,7 +184,7 @@
           <h1>Seu acesso está liberado. <span>Bons estudos!</span></h1>
           <p class="hero-copy">Comece baixando o guia ilustrado e siga as 4 etapas: peças, funcionamento, instalação e defeitos. Depois assista às videoaulas no seu ritmo. Salve esta página nos favoritos para voltar quando quiser.</p>
         </div>
-        <div class="hero-chip">📘 <span>Guia ilustrado + <b>28 videoaulas</b> + 3 bônus</span></div>
+        <div class="hero-chip">📘 <span>Guia ilustrado + <b>61 videoaulas</b> + 3 bônus</span></div>
       </div>
     </section>
 
@@ -193,7 +195,7 @@
           <div class="progress-ring" id="progress-ring"><strong id="pct">0%</strong></div>
           <div class="progress-details">
             <strong id="progress-title">Vamos começar?</strong>
-            <span id="progress-label">0 de 28 aulas concluídas</span>
+            <span id="progress-label">0 de 61 aulas concluídas</span>
             <div class="progress-track"><span id="barfill"></span></div>
           </div>
         </div>
@@ -241,7 +243,7 @@
     </section>
     <section id="catalog">
       <div class="catalog-head">
-        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>28 aulas divididas em 7 módulos de aprendizado.</p></div>
+        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>61 aulas divididas em 8 módulos de aprendizado.</p></div>
         <div class="catalog-tools">
           <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar uma aula..." aria-label="Buscar uma aula"></label>
           <select class="filter-select" id="filter" aria-label="Filtrar aulas"><option value="all">Todas as aulas</option><option value="pending">Não concluídas</option><option value="done">Concluídas</option></select>
@@ -265,47 +267,81 @@
 
   <script>
     const lessons = [
-      {"title":"Conexão do motor, capacitor e fiação: montagem e manutenção","id":"db05231c-72e1-447f-8126-fe7eaf8e4218"},
-      {"title":"Central Acton AC4: funções e programações explicadas","id":"8a0820a1-7e86-4f02-b34a-11024e50199b"},
-      {"title":"Princípios de funcionamento e dicas técnicas","id":"5209d947-0fc9-44bc-9a2e-1be45b4a13b0"},
-      {"title":"Parte mecânica do motor deslizante","id":"26952712-a4cb-4988-bf77-2b285b824dda"},
-      {"title":"Como funciona o portão eletrônico","id":"4cc0d47b-675a-4f99-8a7c-926cdeb1fb0f"},
-      {"title":"Portões deslizantes: funcionamento e características","id":"e6846ee6-b41c-43fd-93eb-c346808c91d4"},
-      {"title":"Siglas e conectores das centrais eletrônicas","id":"5109a990-0fd6-4a41-a9df-d759d9656521"},
-      {"title":"Modelos de portões basculantes","id":"269cad2a-3a93-43ae-ba2b-025fec222e1c"},
-      {"title":"Parte mecânica do motor de portão basculante","id":"def20f7d-dd65-4eda-9c80-e51ff60b0d81"},
-      {"title":"Principais peças do motor basculante","id":"f27cf2f6-5450-454a-9dc5-acc6155a4dcf"},
-      {"title":"Sistema manual do portão deslizante","id":"c711771e-6f43-4fde-9303-3fabeae75cc9"},
-      {"title":"Central de comando: aula 9","id":"714bbce9-59b8-43b6-a989-baa3dd26d74c"},
-      {"title":"Ligando a central de comando no motor","id":"c1277a3a-9494-489c-a0bb-c7628b9b1230"},
-      {"title":"Conexões completas da central PPA","id":"5eb8217d-3cbb-4ce2-b40f-2ae1a819e6d2"},
-      {"title":"Opcional de lâmpada e trava da central Acton","id":"62d7a099-5429-4884-a74e-568a0bb545b1"},
-      {"title":"Finais de curso: testes e identificação de defeitos","id":"1d9124f7-a559-4ac0-8125-7254d05a9758"},
-      {"title":"Qual é o portão eletrônico mais eficiente e durável?","id":"01e3d1c4-99e6-49f7-a25d-22d00b1b6420"},
-      {"title":"Conexões e programações da central AC4 Fit UP Acton","id":"71e39f32-cc87-4bb3-955b-6b605d8ce9d5"},
-      {"title":"Sensor Hall: por que é utilizado?","id":"ed3fba79-a038-47f0-971c-60b2feb2887f"},
-      {"title":"Programações da central de portão eletrônico","id":"b4053c83-cb71-46c0-baf2-d31a92a81608"},
-      {"title":"Como programar controle na PPA Facility universal","id":"bfcf90ba-f5f5-4e89-9caf-c70774aa2834"},
-      {"title":"Top 5 motores para portão deslizante: análise","id":"299b8d09-ad35-4761-966e-8035c561ef1b"},
-      {"title":"Como ligar uma trava solenoide: esquemas de ligação","id":"ec733bd0-52c5-478d-b359-ce6a5c43b14b"},
-      {"title":"Você precisa entender isso para ser técnico de segurança","id":"353cce23-3a4d-433c-843d-353512829643"},
-      {"title":"Freio eletrônico e mecânico do motor de portão","id":"edccfce0-a42f-44b7-8aca-6f055583b5e7"},
-      {"title":"Curso avançado de portão eletrônico: aula 2","id":"d00b9a33-73bc-4d77-a6d2-40f65b010f6d"},
-      {"title":"Defeitos mecânicos comuns do motor basculante","id":"a8de7fd5-d8b6-4be8-b3d3-b9ebbfdf76e6"},
-      {"title":"Como destravar portão eletrônico travado","id":"c7f7944c-54dd-4271-ad5f-9875eea4d298"}
+      {"title": "Curso portão eletrônico, aulas de montagem e manutenção, Central universal #como ligar", "yt": "ybuZ9KVOsnw"},
+      {"title": "Central Acton AC4 - Todas as funções e programações explicadas", "yt": "L4YumFDzM1Q"},
+      {"title": "Curso portão eletrônico, 1: Princípios de funcionamento e dicas técnicas", "yt": "xe035FIz-bM"},
+      {"title": "Curso Portão Eletrônico - Aula 2: Como funciona", "yt": "z6A8PsHnjEM"},
+      {"title": "Curso Portão Eletrônico - Aula 3: Parte mecânica do motor deslizante", "yt": "GoSt7KOOvPw"},
+      {"title": "Curso Portão Eletrônico - Aula 4: Portões Deslizantes", "yt": "64OzLkWoylI"},
+      {"title": "Curso Portão Eletrônico - Aula 5: Modelos de Portões Basculantes", "yt": "4lb-ypMDhmI"},
+      {"title": "Curso Portão Eletrônico - Aula 6: Parte Mecânica do Motor de Portão Basculante", "yt": "QeZjRsMWcOs"},
+      {"title": "Conhecendo as Principais Peças do Motor Basculante. Curso Portão Eletrônico - Aula 7", "yt": "kG_kHQm3lNY"},
+      {"title": "Curso Portão Eletrônico - Aula 8: Sistema Manual do Portão Deslizante", "yt": "VKdxZ9NHPzs"},
+      {"title": "Central de Comando - Aula 9: Curso Portão Eletrônico", "yt": "StNZQdR80gc"},
+      {"title": "Curso Portão Eletrônico - Aula 10 siglas e Conectores", "yt": "zl3gzVKBRXM"},
+      {"title": "Todas as conexões da central completa PPA", "yt": "6_qTvbpcZVk"},
+      {"title": "Curso Portão Eletrônico - Aula 11: Ligando a Central de Comando no Motor", "yt": "qk41s5JbC4g"},
+      {"title": "Ligando e Entendendo o Opcional de Lâmpada e Trava da Central Acton AC4 - Guia Passo a Passo", "yt": "jgIbAsTKtdI"},
+      {"title": "Curso Portão Eletrônico - Aula 12: Finais de Curso - Testando e Identificando Defeitos", "yt": "K0s0tChNRB4"},
+      {"title": "Qual é o portão eletrônico mais eficiente e durável do mercado", "yt": "nWD4qQpfLlQ"},
+      {"title": "Todas as Conexões e Programações da Central AC4 Fit UP Acton - Guia Completo", "yt": "rDaad9t6fvk"},
+      {"title": "Por que a Rossi utilizou o sensor hall", "yt": "oYje_Q5Y7MI"},
+      {"title": "Como programar o controle na PPA facility universal antiga, dicas e macetes", "yt": "ofzrf9NkAhk"},
+      {"title": "Top 5 piores motores para portão deslizante 2023", "yt": "UU4UVEfBQzU"},
+      {"title": "Programações da central de portão eletrônico, entenda cada uma delas", "yt": "JN9nUWOh0QI"},
+      {"title": "Como ligar uma trava solenoide, 3 esquemas de ligação", "yt": "YCLcBUIXt6k"},
+      {"title": "Você precisa entender isso se quiser ser um técnico de segurança eletrônica", "yt": "PoT3N11bRpY"},
+      {"title": "Freio eletrônico e mecânico do motor de portão", "yt": "ENTETg-TpOQ"},
+      {"title": "Defeitos mecânicos mais comuns do motor de portão basculante, aula 18", "yt": "Ub-ONZ-L_Q4"},
+      {"title": "Como destravar portão eletrônico travado e que não passa para o manual", "yt": "DiC5VDLYWms"},
+      {"title": "Curso avançado portão eletrônico aula 2", "yt": "PRDeOEgDxDA"},
+      {"title": "Curso avançado instalação e manutenção portão eletrônico, aula 1", "yt": "wbOg_OdoYf0"},
+      {"title": "Curso portão eletrônico o propósito das programações apostila página 105", "yt": "RDdn6uEM3Mk"},
+      {"title": "Como ligar sinalizador de portão eletrônico", "yt": "ET71TZ9n73Y"},
+      {"title": "O capacitor de portão e seus defeitos provocados no motor", "yt": "bLzE0Jp-HFc"},
+      {"title": "Como fazer a instalação e ligação trava solenoide portão basculante, passo a passo", "yt": "Xzvv0Iz_cwk"},
+      {"title": "O segredo dos técnicos, curso portão eletrônico decorando as siglas e símbolos", "yt": "j_60aczShOc"},
+      {"title": "Como ligar portão eletrônico, de qualquer marca e modelo a técnica que os técnicos utilizam", "yt": "-uatGbWNvGU"},
+      {"title": "Como regular os finais de curso dicas e macetes", "yt": "do7DdqW6B68"},
+      {"title": "Técnica eficaz para ligar central de portão rápido", "yt": "J1gmLDRLTRo"},
+      {"title": "Padrão de programação de controle GAREN e ACTON", "yt": "fwqAXmC1S5w"},
+      {"title": "Como acionar a central de portão pela botoeira, curso portão eletrônico", "yt": "sT3VEWxjklo"},
+      {"title": "Fechamento automático de portão dicas e macetes de técnicos", "yt": "4t-4yXzpIkc"},
+      {"title": "Como ligar o motor de portão eletrônico na central, curso avançado portão eletrônico", "yt": "s45sn0C8gNY"},
+      {"title": "Portão eletrônico finais de curso na central e regulagem", "yt": "mSZQWtZ2h1A"},
+      {"title": "Curso de Portão Eletrônico: Dominando o Comando de Botoeira", "yt": "PhjSDP0527w"},
+      {"title": "Curso de Portões Eletrônicos: Fotocélulas – Tudo o que Você Precisa Saber!", "yt": "drUghsoK7xg"},
+      {"title": "Curso portão eletrônico receptores", "yt": "3gcmYc-5L7s"},
+      {"title": "Curso portão eletrônico travas solenoide", "yt": "GPCFKPMytdU"},
+      {"title": "Curso portão eletrônico ligações de sinalizadores e lâmpadas de cortesia", "yt": "4nc2YkYzdJM"},
+      {"title": "Como Instalar Motor de Portão Basculante Passo a Passo - Abertura para Dentro", "yt": "7H8h46jNkCk"},
+      {"title": "3 Medidas Padrões de Motores de Portão Basculante Que Você Deve Conhecer na instalação", "yt": "mTXUuk-qz4Q"},
+      {"title": "Curso portão eletrônico aula acompanhando a apostila", "yt": "D0oGYIAfjI0"},
+      {"title": "Curso portão eletrônico defeitos relacionados a agentes externos", "yt": "T1Lyb2HOJLA"},
+      {"title": "Curso portão eletrônico defeitos relacionados ao capacitor do motor", "yt": "3ZvqIv28THw"},
+      {"title": "Segurança eletrônica curso portão eletrônico defeitos relacionados aos finais de curso", "yt": "Yx7R6fqtO9Q"},
+      {"title": "Clonar (copiar) Controles de Portão Eletrônico É MAIS FÁCIL do que Você Imagina?", "yt": "6GFHq8Dxzts"},
+      {"title": "DOMINE a Instalação do Portão Deslizante: Medidas, Passos e Segredos que NINGUÉM te Conta", "yt": "3_ATVDNasPc"},
+      {"title": "Como Fixar Motor de Portão: As 3 Medidas Que Ninguém Mostra", "yt": "AfDPyGxUWyQ"},
+      {"title": "HDL Fechadura É UMA PORCARIA! para técnicos e aprendizado", "yt": "LR80KfHN720"},
+      {"title": "Como Instalar Mola Aérea de Porta (PASSO A PASSO + 3 MEDIDAS PADRÃO)", "yt": "wOia5D6JvUA"},
+      {"title": "Como Inverter as Rotações do Motor de Portão (Passo a Passo)", "yt": "vSJosTKnEf8"},
+      {"title": "Como testar uma Central de Portão!", "yt": "wHiTTcbTFvY"},
+      {"title": "Central de Portão Parou do Nada? Teste Isso Antes de Trocar", "yt": "q3UGsfDF2rc"}
     ];
     const modules = [
-      ["01","Fundamentos e funcionamento",[2,4,16]],
-      ["02","Tipos de portões e mecânica",[3,5,7,8,9,10,24,26,27]],
-      ["03","Instalação e montagem",[0,12]],
-      ["04","Centrais de comando e conexões",[6,11,13,14,17]],
-      ["05","Programação e controles",[1,19,20]],
-      ["06","Sensores e componentes auxiliares",[15,18,22]],
-      ["07","Diagnóstico e conteúdos complementares",[21,23,25]]
+      ["01", "Fundamentos e funcionamento", [2, 3, 11, 33, 16, 23, 49]],
+      ["02", "Tipos de portões e mecânica", [4, 5, 6, 7, 8, 9, 24, 18, 20]],
+      ["03", "Instalação e montagem", [0, 28, 27, 47, 48, 54, 55, 57, 58]],
+      ["04", "Centrais de comando e ligações", [10, 13, 40, 34, 36, 12, 1, 17, 14]],
+      ["05", "Programação e controles", [21, 29, 19, 37, 39, 44, 53]],
+      ["06", "Fotocélula, travas, botoeira e sinalizador", [43, 38, 42, 22, 32, 45, 56, 30, 46]],
+      ["07", "Finais de curso", [15, 35, 41]],
+      ["08", "Defeitos e diagnóstico", [25, 26, 31, 51, 50, 52, 59, 60]]
     ];
 
-    // Mantém a chave de progresso utilizada pela versão anterior do site.
-    const STORE = "gpez_old_visual_progress_v3";
+    // Lista nova de aulas (YouTube): chave de progresso nova.
+    const STORE = "gpez_yt_progress_v4";
     const total = lessons.length;
     let completed = new Set();
     try {
@@ -373,7 +409,13 @@
       const tag = document.createElement("span");
       tag.className = "thumb-tag";
       tag.textContent = "VIDEOAULA";
-      thumb.append(brand, copy, play, tag);
+      const poster = document.createElement("img");
+      poster.className = "thumb-img";
+      poster.src = "https://i.ytimg.com/vi/" + lesson.yt + "/hqdefault.jpg";
+      poster.alt = "";
+      poster.loading = "lazy";
+      poster.onerror = () => poster.remove();
+      thumb.append(poster, play);
 
       const actions = document.createElement("div");
       actions.className = "lesson-actions";
@@ -389,7 +431,7 @@
 
       const open = document.createElement("a");
       open.className = "open-video";
-      open.href = "https://iframe.mediadelivery.net/embed/807012/" + lesson.id + "?autoplay=false&muted=false&responsive=true";
+      open.href = "https://www.youtube.com/watch?v=" + lesson.yt;
       open.target = "_blank";
       open.rel = "noopener noreferrer";
       open.textContent = "Abrir vídeo em outra aba ↗";
@@ -398,10 +440,10 @@
         if (thumb.classList.contains("playing")) return;
         thumb.classList.add("playing");
         const iframe = document.createElement("iframe");
-        iframe.src = "https://iframe.mediadelivery.net/embed/807012/" + lesson.id + "?autoplay=false&loop=false&muted=false&preload=false&responsive=true";
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + lesson.yt + "?autoplay=1&rel=0";
         iframe.title = lesson.title;
         iframe.loading = "lazy";
-        iframe.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+        iframe.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; web-share";
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
         thumb.appendChild(iframe);
@@ -504,7 +546,7 @@
       const w = window.open("", "_blank");
       if (!w) { alert("Libere as janelas do navegador para gerar o certificado."); return; }
       const d = new Date().toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"});
-      w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Arial,sans-serif;color:#14213D}.c{width:297mm;height:210mm;box-sizing:border-box;padding:22mm;border:10mm solid #1D4ED8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.k{letter-spacing:.3em;font-size:13px;color:#1D4ED8;font-weight:700}h1{font-size:44px;margin:10px 0 24px}.n{font-size:34px;font-weight:700;border-bottom:3px solid #FFD21F;padding:0 30px 8px;margin:14px 0}p{font-size:17px;max-width:200mm;line-height:1.5}.d{margin-top:22px;font-size:14px;color:#555}</style></head><body><div class="c"><div class="k">CERTIFICADO DE CONCLUSÃO</div><h1>Do Zero ao Portão Funcionando</h1><p>Certificamos que</p><div class="n"></div><p>concluiu o curso livre Do Zero ao Portão Funcionando: guia ilustrado em 4 etapas (peças, funcionamento, instalação e defeitos) e 28 videoaulas.</p><div class="d"></div></div></body></html>');
+      w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Arial,sans-serif;color:#14213D}.c{width:297mm;height:210mm;box-sizing:border-box;padding:22mm;border:10mm solid #1D4ED8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.k{letter-spacing:.3em;font-size:13px;color:#1D4ED8;font-weight:700}h1{font-size:44px;margin:10px 0 24px}.n{font-size:34px;font-weight:700;border-bottom:3px solid #FFD21F;padding:0 30px 8px;margin:14px 0}p{font-size:17px;max-width:200mm;line-height:1.5}.d{margin-top:22px;font-size:14px;color:#555}</style></head><body><div class="c"><div class="k">CERTIFICADO DE CONCLUSÃO</div><h1>Do Zero ao Portão Funcionando</h1><p>Certificamos que</p><div class="n"></div><p>concluiu o curso livre Do Zero ao Portão Funcionando: guia ilustrado em 4 etapas (peças, funcionamento, instalação e defeitos) e 61 videoaulas.</p><div class="d"></div></div></body></html>');
       w.document.close();
       w.document.querySelector(".n").textContent = name;
       w.document.querySelector(".d").textContent = d;

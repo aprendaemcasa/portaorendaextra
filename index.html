@@ -145,9 +145,9 @@ fbq('init','1573290757137188');fbq('track','PageView');
 <section class="band hero">
  <div class="wrap">
   <div>
-   <ul class="chips"><li>do zero</li><li>guia ilustrado</li><li>28 videoaulas</li></ul>
+   <ul class="chips"><li>do zero</li><li>guia ilustrado</li><li>61 videoaulas</li></ul>
    <h1 id="h1">Nunca mexeu com portão eletrônico? Aprenda do zero, das peças ao portão funcionando</h1>
-   <p class="lead" id="lead">Um guia cheio de desenhos e 28 videoaulas que te levam em 4 etapas: conhecer as peças, entender como o portão funciona, ver como se instala e resolver os defeitos mais comuns. Não precisa saber nada antes.</p>
+   <p class="lead" id="lead">Um guia cheio de desenhos e 61 videoaulas que te levam em 4 etapas: conhecer as peças, entender como o portão funciona, ver como se instala e resolver os defeitos mais comuns. Não precisa saber nada antes.</p>
    <p class="anchor">De <s>R$ 67</s> por apenas <b>R$ 9,90</b></p>
    <a class="btn buy" href="#oferta">Quero começar do zero hoje</a>
    <p class="small">Acesso logo após o pagamento · Garantia de 7 dias · Pix ou cartão</p>
@@ -265,8 +265,8 @@ fbq('init','1573290757137188');fbq('track','PageView');
 
 <section class="band">
  <div class="wrap">
-  <h2>28 videoaulas para ver tudo funcionando</h2>
-  <p class="lead">O guia explica com desenho. As aulas mostram as peças, as ligações e as programações em vídeo, divididas em 7 módulos.</p>
+  <h2>61 videoaulas para ver tudo funcionando</h2>
+  <p class="lead">O guia explica com desenho. As aulas mostram as peças, as ligações e as programações em vídeo, divididas em 8 módulos.</p>
   <div class="mods" id="mods"></div>
  </div>
 </section>
@@ -328,7 +328,7 @@ fbq('init','1573290757137188');fbq('track','PageView');
 <section class="band final">
  <div class="wrap">
   <h2>Comece hoje do zero e chegue ao portão funcionando</h2>
-  <p class="lead">Guia ilustrado nas 4 etapas, 28 videoaulas, 3 bônus, certificado e 7 dias de garantia, de <s>R$ 67</s> por R$ 9,90.</p>
+  <p class="lead">Guia ilustrado nas 4 etapas, 61 videoaulas, 3 bônus, certificado e 7 dias de garantia, de <s>R$ 67</s> por R$ 9,90.</p>
   <a class="btn buy" href="#oferta">Quero começar hoje</a>
  </div>
 </section>
@@ -350,10 +350,10 @@ $('teeth').innerHTML=Array.from({length:39},(_,i)=>`<path d="M${78+i*8} 264l2 6h
 
 /* variações de título por anúncio: ?h=aprender ou ?h=economia */
 const H={
- trilha:["Do zero ao portão funcionando: peças, funcionamento, instalação e defeitos","Quatro etapas, um guia cheio de desenhos e 28 videoaulas. Você começa sem saber nada e termina entendendo o portão por inteiro."],
+ trilha:["Do zero ao portão funcionando: peças, funcionamento, instalação e defeitos","Quatro etapas, um guia cheio de desenhos e 61 videoaulas. Você começa sem saber nada e termina entendendo o portão por inteiro."],
  instalar:["Nunca mexeu com portão? Aprenda a instalar do zero","Veja, passo a passo e com desenho, como se instala o motor do portão deslizante: base, cremalheira, fim de curso, central e controle."],
  defeito:["Aprenda do zero e resolva o defeito do seu portão","Comece pelas peças e chegue às 20 fichas de defeito, testando na ordem certa antes de chamar o técnico."],
- celular:["Aprenda portão eletrônico do zero, pelo celular","Um guia ilustrado para abrir na frente do portão e 28 videoaulas para ver cada peça funcionando."]
+ celular:["Aprenda portão eletrônico do zero, pelo celular","Um guia ilustrado para abrir na frente do portão e 61 videoaulas para ver cada peça funcionando."]
 };
 const k=new URLSearchParams(location.search).get('h');
 if(H[k]){$('h1').textContent=H[k][0];$('lead').textContent=H[k][1]}
@@ -393,7 +393,7 @@ $('parts').innerHTML=parts.map(([b,t,d])=>`<div class="part"><b>${b}</b><h3>${t}
 const tags=["Não abre nem fecha","Abre sozinho","Fecha e volta a abrir","Não para no fim de curso","Bate forte no fim","Para no meio","Está sem força","Faz barulho","Motor zumbe e não gira","Só funciona pelo botão","Controle não funciona","Controle só funciona de perto","Pesado no manual","Desarma o disjuntor","LED da placa piscando","Fotocélula não deixa fechar","Abre devagar","Cremalheira pulando dente","Basculante desce torto","Pivotante não fecha a folha"];
 $('tags').innerHTML=tags.map(t=>`<li>${t}</li>`).join('');
 
-const mods=[["Fundamentos e funcionamento",3],["Tipos de portões e mecânica",9],["Instalação e montagem",2],["Centrais de comando e conexões",5],["Programação e controles",3],["Sensores e componentes auxiliares",3],["Diagnóstico e conteúdos complementares",3]];
+const mods=[["Fundamentos e funcionamento", 7], ["Tipos de portões e mecânica", 9], ["Instalação e montagem", 9], ["Centrais de comando e ligações", 9], ["Programação e controles", 7], ["Fotocélula, travas, botoeira e sinalizador", 9], ["Finais de curso", 3], ["Defeitos e diagnóstico", 8]];
 $('mods').innerHTML=mods.map(([t,n],i)=>`<div class="mod"><span>0${i+1}</span><span>${t}</span><span>${n} aulas</span></div>`).join('');
 
 const bonus=[
@@ -403,7 +403,7 @@ const bonus=[
 ];
 $('bonus').innerHTML=bonus.map(([t,d,s],i)=>`<div class="bon"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg><div><span class="tag">Bônus ${i+1}</span><h3>${t}</h3><p style="margin:0">${d}</p></div></div>`).join('');
 
-const items=[["Guia ilustrado Do Zero ao Portão Funcionando, nas 4 etapas, com 20 fichas de defeito","incluído"],["28 videoaulas em 7 módulos","incluídas"],["Bônus 1: destravar o portão sem energia","incluído"],["Bônus 2: fim de curso no ponto certo","incluído"],["Bônus 3: multímetro no portão, 7 testes","incluído"],["Certificado de conclusão","incluído"],["Garantia de 7 dias","incluída"]];
+const items=[["Guia ilustrado Do Zero ao Portão Funcionando, nas 4 etapas, com 20 fichas de defeito","incluído"],["61 videoaulas em 8 módulos","incluídas"],["Bônus 1: destravar o portão sem energia","incluído"],["Bônus 2: fim de curso no ponto certo","incluído"],["Bônus 3: multímetro no portão, 7 testes","incluído"],["Certificado de conclusão","incluído"],["Garantia de 7 dias","incluída"]];
 $('items').innerHTML=items.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('');
 
 const faq=[
