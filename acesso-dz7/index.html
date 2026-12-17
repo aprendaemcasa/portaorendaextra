@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Área do aluno: Do Zero ao Portão Funcionando.">
+  <title>Área do Aluno | Do Zero ao Portão Funcionando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#080e18;--surface:#101a29;--surface-2:#152236;--surface-3:#1b2a40;
+      --line:rgba(164,184,211,.13);--text:#f4f7fb;--muted:#94a3b8;
+      --accent:#f7b928;--accent-2:#ffd36b;--blue:#5598ff;--green:#42c995;
+      --radius:18px;--shadow:0 18px 50px rgba(0,0,0,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;min-width:320px;background:radial-gradient(ellipse at 50% -20%,#192b45 0,transparent 48%),var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;line-height:1.5}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .topbar{height:68px;border-bottom:1px solid var(--line);background:rgba(8,14,24,.84);backdrop-filter:blur(16px);display:flex;align-items:center;position:sticky;top:0;z-index:20}
+    .topbar-inner{width:min(1180px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffd36b,#e49a0b);color:#17130a;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 7px 22px #f7b92825}
+    .brand-copy{display:grid;line-height:1.2}
+    .brand-copy strong{font-family:Manrope,sans-serif;font-size:13px;letter-spacing:.04em}
+    .brand-copy span{color:var(--muted);font-size:11px;margin-top:4px}
+    .top-status{display:flex;align-items:center;gap:8px;color:#c5d1e0;font-size:12px;font-weight:700}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #42c99519}
+    .container{width:min(1180px,calc(100% - 40px));margin:0 auto}
+    .hero{padding:44px 0 28px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent-2);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:20px;height:2px;background:var(--accent);border-radius:9px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(28px,4.3vw,48px);line-height:1.12;letter-spacing:-.045em;max-width:780px;margin:13px 0 13px}
+    h1 span{color:var(--accent)}
+    .hero-copy{color:#aab8ca;max-width:690px;font-size:15px;margin:0;line-height:1.75}
+    .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .hero-chip{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--line);background:#ffffff06;border-radius:12px;color:#d5deea;font-size:12px;font-weight:700}
+    .hero-chip b{color:var(--accent)}
+    .dashboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:18px;margin:12px 0 34px}
+    .panel{background:linear-gradient(145deg,#142136,#0f1928);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .progress-panel{padding:23px 25px}
+    .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .panel-heading h2{font:800 15px Manrope,sans-serif;margin:0}
+    .panel-kicker{font-size:11px;color:var(--muted)}
+    .progress-main{display:flex;align-items:center;gap:22px}
+    .progress-ring{--progress:0%;width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--progress),#26364b 0);position:relative}
+    .progress-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#111d2e}
+    .progress-ring strong{z-index:1;font:800 18px Manrope,sans-serif}
+    .progress-details{flex:1;min-width:0}
+    .progress-details strong{display:block;font:800 18px Manrope,sans-serif;margin-bottom:4px}
+    .progress-details span{font-size:12px;color:var(--muted)}
+    .progress-track{height:7px;background:#27364a;border-radius:20px;overflow:hidden;margin-top:14px}
+    .progress-track span{height:100%;width:0;display:block;background:linear-gradient(90deg,#e9a716,#ffd36b);border-radius:20px;transition:width .3s}
+    .quick-panel{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+    .quick-panel h2{font:800 15px Manrope,sans-serif;margin:0 0 6px}
+    .quick-panel p{font-size:12px;color:var(--muted);margin:0}
+    .quick-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{border:0;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .18s,filter .18s}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+    .btn-primary{background:var(--accent);color:#191407}
+    .btn-secondary{background:#ffffff0a;border:1px solid var(--line);color:#e5edf7}
+    .catalog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 18px;flex-wrap:wrap}
+    .section-label{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+    .catalog-head h2{font:800 24px Manrope,sans-serif;letter-spacing:-.03em;margin:0}
+    .catalog-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .catalog-tools{display:flex;gap:9px;flex-wrap:wrap}
+    .search-wrap{position:relative;min-width:min(260px,100%)}
+    .search-wrap span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+    .search-wrap input{width:100%;background:#101a29;border:1px solid var(--line);outline:none;border-radius:10px;padding:11px 12px 11px 36px;color:var(--text);font-size:12px}
+    .search-wrap input:focus{border-color:#5598ff99;box-shadow:0 0 0 3px #5598ff18}
+    .filter-select{background:#101a29;border:1px solid var(--line);border-radius:10px;color:#dbe5f1;padding:10px 12px;font-size:12px;outline:none}
+    .module{margin:0 0 26px}
+    .module-header{display:flex;align-items:center;gap:12px;padding:15px 17px;background:linear-gradient(90deg,#16253a,#101a29);border:1px solid var(--line);border-radius:13px;margin-bottom:13px}
+    .module-number{width:36px;height:36px;display:grid;place-items:center;background:#f7b92818;border:1px solid #f7b92845;color:var(--accent);font:800 12px Manrope,sans-serif;border-radius:11px;flex:none}
+    .module-heading{flex:1;min-width:0}
+    .module-heading h3{font:800 14px Manrope,sans-serif;margin:0}
+    .module-heading p{font-size:11px;color:var(--muted);margin:3px 0 0}
+    .module-count{font-size:11px;color:#c3d0df;white-space:nowrap}
+    .lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .lesson-card{min-width:0;background:linear-gradient(155deg,#121f31,#0e1724);border:1px solid var(--line);border-radius:15px;padding:11px;transition:border-color .18s,transform .18s,background .18s}
+    .lesson-card:hover{transform:translateY(-2px);border-color:#f7b92855;background:#152238}
+    .lesson-card.is-complete{border-color:#42c99555}
+    .lesson-title{min-height:44px;display:flex;align-items:flex-start;gap:9px;font-size:12px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
+    .lesson-index{color:var(--accent);font:800 10px Manrope,sans-serif;padding-top:2px;flex:none}
+    .thumb{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 78% 22%,#4ea3db66,transparent 28%),linear-gradient(135deg,#0b3155,#08739a 55%,#0c1a35);cursor:pointer;isolation:isolate}
+    .thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff0c 25.5%,transparent 26%,transparent 58%,#ffffff09 58.5%,transparent 59%);z-index:-1}
+    .thumb:after{content:"";position:absolute;width:34%;height:33%;right:9%;top:28%;border-radius:12px 24px 24px 12px;transform:rotate(-12deg);background:linear-gradient(140deg,#f7fafc,#91aabe);box-shadow:0 9px 15px #0008}
+    .thumb-brand{position:absolute;top:9px;left:10px;color:#eaf5ff;font-size:8px;font-weight:800;letter-spacing:.1em;text-shadow:0 2px 5px #000}
+    .thumb-copy{position:absolute;left:11px;bottom:13px;color:white;font:900 clamp(17px,2vw,25px)/.95 Manrope,sans-serif;letter-spacing:-.05em;text-shadow:0 2px 5px #000}
+    .thumb-copy em{display:block;color:#ffd05c;font-style:normal}
+    .play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#161006;font-size:15px;box-shadow:0 5px 15px #0007;z-index:2;transition:transform .18s}
+    .thumb:hover .play-icon{transform:translate(-50%,-50%) scale(1.08)}
+    .thumb-tag{position:absolute;right:9px;bottom:8px;color:#d8eaff;font-size:8px;letter-spacing:.12em;font-weight:800}
+    .thumb.playing{background:#02060b}
+    .thumb.playing:before,.thumb.playing:after,.thumb.playing .thumb-brand,.thumb.playing .thumb-copy,.thumb.playing .play-icon,.thumb.playing .thumb-tag{display:none}
+    .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .lesson-actions{display:flex;align-items:center;gap:7px;margin-top:10px}
+    .watch-btn,.mark-btn{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:10px;font-weight:800;transition:background .18s}
+    .watch-btn{background:#f7b928;color:#191407;border-color:#f7b928;flex:1}
+    .mark-btn{background:#ffffff08;color:#bdc9d8;white-space:nowrap}
+    .mark-btn.done{background:#42c99516;border-color:#42c99566;color:#75e0b6}
+    .open-video{display:inline-block;color:#9cbcf0;font-size:10px;text-decoration:none;margin:9px 2px 0}
+    .open-video:hover{text-decoration:underline}
+    .empty-state{display:none;text-align:center;padding:38px 15px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+    .payment{margin:36px 0 44px;padding:25px;background:linear-gradient(135deg,#192941,#111b2b);border:1px solid #f7b92838;border-radius:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+    .payment .section-label{margin-bottom:6px}
+    .payment h2{font:800 18px Manrope,sans-serif;margin:0 0 5px}
+    .payment p{font-size:12px;color:#aab8ca;margin:0;max-width:660px}
+    .pix-box{display:flex;align-items:center;gap:10px;background:#0c1522;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+    .pix-info small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.1em}
+    .pix-info strong{display:block;color:var(--accent-2);font-size:16px;letter-spacing:.03em}
+    .copy-btn{background:var(--accent);border:0;border-radius:8px;color:#1a1408;padding:9px 11px;font-size:10px;font-weight:900}
+    .payment-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px;color:#aab8ca;font-size:11px}
+    .payment-note b{color:#f4c75d}
+    footer{border-top:1px solid var(--line);padding:25px 20px 30px;text-align:center;color:var(--muted);font-size:11px}
+    footer strong{color:#dce6f2;font:800 12px Manrope,sans-serif}
+    footer p{margin:7px 0 0}
+
+    .downloads{margin:4px 0 34px}
+    .dl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .dl-card{background:linear-gradient(155deg,#121f31,#0e1724);border:1px solid var(--line);border-radius:15px;padding:11px;display:flex;flex-direction:column;gap:10px}
+    .dl-card.main{border-color:#f7b92866}
+    .dl-cover{width:100%;aspect-ratio:148/210;object-fit:cover;border-radius:9px;background:#0b1220;display:block}
+    .dl-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+    .dl-card h3{font:800 14px Manrope,sans-serif;margin:2px 0 0;line-height:1.3}
+    .dl-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5;flex:1}
+    .dl-card .btn{width:100%}
+    .cert{margin:36px 0 44px;padding:22px 25px;background:linear-gradient(135deg,#192941,#111b2b);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+    .cert h2{font:800 18px Manrope,sans-serif;margin:0 0 5px}.cert p{font-size:12px;color:#aab8ca;margin:0}
+    .cert form{display:flex;gap:8px;flex-wrap:wrap}
+    .cert input{background:#0c1522;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font-size:13px;min-width:230px}
+    .cert-note{grid-column:1/-1;font-size:11px;color:var(--muted)}
+    @media(max-width:900px){.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.dl-grid{gap:11px}.cert{grid-template-columns:1fr;padding:20px}.cert input{min-width:0;flex:1}}
+    @media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){
+      .topbar{height:59px}.topbar-inner,.container{width:calc(100% - 28px)}
+      .brand-mark{width:37px;height:37px}.brand-copy strong{font-size:11px}.brand-copy span{font-size:10px}
+      .top-status{font-size:10px}.hero{padding:32px 0 21px}
+      .hero-copy{font-size:13px}.hero-chip{font-size:10px}
+      .dashboard{grid-template-columns:1fr;gap:11px;margin-bottom:27px}
+      .progress-panel,.quick-panel{padding:18px}
+      .catalog-head{align-items:stretch}.catalog-head h2{font-size:21px}
+      .catalog-tools{width:100%}.search-wrap{flex:1;min-width:0}
+      .filter-select{max-width:125px}
+      .lesson-grid{grid-template-columns:1fr;gap:11px}
+      .lesson-card{padding:10px}.lesson-title{min-height:0;font-size:13px}
+      .thumb-copy{font-size:clamp(23px,8vw,32px)}.play-icon{width:40px;height:40px}
+      .module-header{padding:12px}.module-heading h3{font-size:12px}.module-count{font-size:10px}
+      .payment{grid-template-columns:1fr;padding:20px;margin:27px 0 32px}
+      .payment h2{font-size:16px}.pix-box{justify-content:space-between}
+      .payment-note{grid-column:1}
+    }
+    @media(min-width:641px) and (max-width:900px){.lesson-grid{gap:11px}.lesson-card{padding:9px}.lesson-title{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Início da área do aluno">
+        <span class="brand-mark">DZ</span>
+        <span class="brand-copy"><strong>DO ZERO AO PORTÃO FUNCIONANDO</strong><span>Área exclusiva do aluno</span></span>
+      </a>
+      <div class="top-status"><span class="status-dot"></span> Plataforma de estudos</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SEU AMBIENTE DE APRENDIZADO</div>
+      <div class="hero-row">
+        <div>
+          <h1>Seu acesso está liberado. <span>Bons estudos!</span></h1>
+          <p class="hero-copy">Comece baixando o guia ilustrado e siga as 4 etapas: peças, funcionamento, instalação e defeitos. Depois assista às videoaulas no seu ritmo. Salve esta página nos favoritos para voltar quando quiser.</p>
+        </div>
+        <div class="hero-chip">📘 <span>Guia ilustrado + <b>28 videoaulas</b> + 3 bônus</span></div>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Resumo do treinamento">
+      <div class="panel progress-panel">
+        <div class="panel-heading"><h2>Seu progresso</h2><span class="panel-kicker">Atualizado automaticamente</span></div>
+        <div class="progress-main">
+          <div class="progress-ring" id="progress-ring"><strong id="pct">0%</strong></div>
+          <div class="progress-details">
+            <strong id="progress-title">Vamos começar?</strong>
+            <span id="progress-label">0 de 28 aulas concluídas</span>
+            <div class="progress-track"><span id="barfill"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel quick-panel">
+        <div><h2>Continue seus estudos</h2><p>Encontre rapidamente a próxima aula ou explore um módulo específico.</p></div>
+        <div class="quick-actions">
+          <button class="btn btn-primary" type="button" id="continue-btn">▶ Continuar aulas</button>
+          <button class="btn btn-secondary" type="button" id="all-btn">Ver conteúdo</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="downloads" id="materiais">
+      <div class="catalog-head">
+        <div><div class="section-label">MATERIAIS PARA BAIXAR</div><h2>Guia e bônus em PDF</h2><p>Baixe no celular ou no computador. Se o arquivo abrir na tela, toque em compartilhar ou nos três pontinhos para salvar.</p></div>
+      </div>
+      <div class="dl-grid">
+        <article class="dl-card main">
+          <img class="dl-cover" src="img/Do-Zero-ao-Portao-Funcionando-Guia-Ilustrado.jpg" alt="Capa: Guia ilustrado: Do Zero ao Portão Funcionando" loading="lazy" width="148" height="210">
+          <div><div class="dl-kicker">COMECE POR AQUI</div><h3>Guia ilustrado: Do Zero ao Portão Funcionando</h3></div>
+          <p>As 4 etapas, das peças ao conserto, com 20 fichas de defeito por sintoma.</p>
+          <a class="btn btn-primary" href="pdfs/Do-Zero-ao-Portao-Funcionando-Guia-Ilustrado.pdf" download target="_blank" rel="noopener">⬇ Baixar PDF</a>
+        </article>
+        <article class="dl-card ">
+          <img class="dl-cover" src="img/Bonus-1-Destravar-o-Portao-Sem-Energia.jpg" alt="Capa: Destravar o Portão Sem Energia" loading="lazy" width="148" height="210">
+          <div><div class="dl-kicker">BÔNUS 1</div><h3>Destravar o Portão Sem Energia</h3></div>
+          <p>Como abrir na mão quando falta luz, em cada tipo de portão.</p>
+          <a class="btn btn-secondary" href="pdfs/Bonus-1-Destravar-o-Portao-Sem-Energia.pdf" download target="_blank" rel="noopener">⬇ Baixar PDF</a>
+        </article>
+        <article class="dl-card ">
+          <img class="dl-cover" src="img/Bonus-2-Fim-de-Curso-no-Ponto-Certo.jpg" alt="Capa: Fim de Curso no Ponto Certo" loading="lazy" width="148" height="210">
+          <div><div class="dl-kicker">BÔNUS 2</div><h3>Fim de Curso no Ponto Certo</h3></div>
+          <p>Ajuste a parada do portão sem batida e sem forçar o motor.</p>
+          <a class="btn btn-secondary" href="pdfs/Bonus-2-Fim-de-Curso-no-Ponto-Certo.pdf" download target="_blank" rel="noopener">⬇ Baixar PDF</a>
+        </article>
+        <article class="dl-card ">
+          <img class="dl-cover" src="img/Bonus-3-Multimetro-no-Portao.jpg" alt="Capa: Multímetro no Portão: 7 Testes" loading="lazy" width="148" height="210">
+          <div><div class="dl-kicker">BÔNUS 3</div><h3>Multímetro no Portão: 7 Testes</h3></div>
+          <p>Os testes que mostram se tem energia, se o fio está bom e se o capacitor presta.</p>
+          <a class="btn btn-secondary" href="pdfs/Bonus-3-Multimetro-no-Portao.pdf" download target="_blank" rel="noopener">⬇ Baixar PDF</a>
+        </article>
+      </div>
+    </section>
+    <section id="catalog">
+      <div class="catalog-head">
+        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>28 aulas divididas em 7 módulos de aprendizado.</p></div>
+        <div class="catalog-tools">
+          <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar uma aula..." aria-label="Buscar uma aula"></label>
+          <select class="filter-select" id="filter" aria-label="Filtrar aulas"><option value="all">Todas as aulas</option><option value="pending">Não concluídas</option><option value="done">Concluídas</option></select>
+        </div>
+      </div>
+      <div id="course"></div>
+      <div class="empty-state" id="empty-state">Nenhuma aula encontrada. Tente outro termo ou filtro.</div>
+    </section>
+    <section class="cert" aria-label="Certificado">
+      <div>
+        <div class="section-label">CERTIFICADO</div>
+        <h2>Seu certificado de conclusão</h2>
+        <p>Quando terminar as aulas, escreva seu nome e gere o certificado para imprimir ou salvar em PDF.</p>
+      </div>
+      <form id="cert-form"><input id="cert-name" type="text" placeholder="Seu nome completo" aria-label="Seu nome completo" required maxlength="70"><button class="btn btn-primary" type="submit">Gerar certificado</button></form>
+      <div class="cert-note">O certificado é de conclusão do curso livre Do Zero ao Portão Funcionando. Ele não é diploma técnico nem registro profissional.</div>
+    </section>
+  </main>
+
+  <footer><strong>DO ZERO AO PORTÃO FUNCIONANDO</strong><p>© 2026 · Todos os direitos reservados.</p></footer>
+
+  <script>
+    const lessons = [
+      {"title":"Conexão do motor, capacitor e fiação: montagem e manutenção","id":"db05231c-72e1-447f-8126-fe7eaf8e4218"},
+      {"title":"Central Acton AC4: funções e programações explicadas","id":"8a0820a1-7e86-4f02-b34a-11024e50199b"},
+      {"title":"Princípios de funcionamento e dicas técnicas","id":"5209d947-0fc9-44bc-9a2e-1be45b4a13b0"},
+      {"title":"Parte mecânica do motor deslizante","id":"26952712-a4cb-4988-bf77-2b285b824dda"},
+      {"title":"Como funciona o portão eletrônico","id":"4cc0d47b-675a-4f99-8a7c-926cdeb1fb0f"},
+      {"title":"Portões deslizantes: funcionamento e características","id":"e6846ee6-b41c-43fd-93eb-c346808c91d4"},
+      {"title":"Siglas e conectores das centrais eletrônicas","id":"5109a990-0fd6-4a41-a9df-d759d9656521"},
+      {"title":"Modelos de portões basculantes","id":"269cad2a-3a93-43ae-ba2b-025fec222e1c"},
+      {"title":"Parte mecânica do motor de portão basculante","id":"def20f7d-dd65-4eda-9c80-e51ff60b0d81"},
+      {"title":"Principais peças do motor basculante","id":"f27cf2f6-5450-454a-9dc5-acc6155a4dcf"},
+      {"title":"Sistema manual do portão deslizante","id":"c711771e-6f43-4fde-9303-3fabeae75cc9"},
+      {"title":"Central de comando: aula 9","id":"714bbce9-59b8-43b6-a989-baa3dd26d74c"},
+      {"title":"Ligando a central de comando no motor","id":"c1277a3a-9494-489c-a0bb-c7628b9b1230"},
+      {"title":"Conexões completas da central PPA","id":"5eb8217d-3cbb-4ce2-b40f-2ae1a819e6d2"},
+      {"title":"Opcional de lâmpada e trava da central Acton","id":"62d7a099-5429-4884-a74e-568a0bb545b1"},
+      {"title":"Finais de curso: testes e identificação de defeitos","id":"1d9124f7-a559-4ac0-8125-7254d05a9758"},
+      {"title":"Qual é o portão eletrônico mais eficiente e durável?","id":"01e3d1c4-99e6-49f7-a25d-22d00b1b6420"},
+      {"title":"Conexões e programações da central AC4 Fit UP Acton","id":"71e39f32-cc87-4bb3-955b-6b605d8ce9d5"},
+      {"title":"Sensor Hall: por que é utilizado?","id":"ed3fba79-a038-47f0-971c-60b2feb2887f"},
+      {"title":"Programações da central de portão eletrônico","id":"b4053c83-cb71-46c0-baf2-d31a92a81608"},
+      {"title":"Como programar controle na PPA Facility universal","id":"bfcf90ba-f5f5-4e89-9caf-c70774aa2834"},
+      {"title":"Top 5 motores para portão deslizante: análise","id":"299b8d09-ad35-4761-966e-8035c561ef1b"},
+      {"title":"Como ligar uma trava solenoide: esquemas de ligação","id":"ec733bd0-52c5-478d-b359-ce6a5c43b14b"},
+      {"title":"Você precisa entender isso para ser técnico de segurança","id":"353cce23-3a4d-433c-843d-353512829643"},
+      {"title":"Freio eletrônico e mecânico do motor de portão","id":"edccfce0-a42f-44b7-8aca-6f055583b5e7"},
+      {"title":"Curso avançado de portão eletrônico: aula 2","id":"d00b9a33-73bc-4d77-a6d2-40f65b010f6d"},
+      {"title":"Defeitos mecânicos comuns do motor basculante","id":"a8de7fd5-d8b6-4be8-b3d3-b9ebbfdf76e6"},
+      {"title":"Como destravar portão eletrônico travado","id":"c7f7944c-54dd-4271-ad5f-9875eea4d298"}
+    ];
+    const modules = [
+      ["01","Fundamentos e funcionamento",[2,4,16]],
+      ["02","Tipos de portões e mecânica",[3,5,7,8,9,10,24,26,27]],
+      ["03","Instalação e montagem",[0,12]],
+      ["04","Centrais de comando e conexões",[6,11,13,14,17]],
+      ["05","Programação e controles",[1,19,20]],
+      ["06","Sensores e componentes auxiliares",[15,18,22]],
+      ["07","Diagnóstico e conteúdos complementares",[21,23,25]]
+    ];
+
+    // Mantém a chave de progresso utilizada pela versão anterior do site.
+    const STORE = "gpez_old_visual_progress_v3";
+    const total = lessons.length;
+    let completed = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || "[]");
+      completed = new Set(saved.filter(index => Number.isInteger(index) && index >= 0 && index < total));
+    } catch (error) {
+      completed = new Set();
+    }
+
+    const course = document.getElementById("course");
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("filter");
+    const emptyState = document.getElementById("empty-state");
+
+    function updateProgress() {
+      const count = completed.size;
+      const percent = Math.round((count / total) * 100);
+      document.getElementById("pct").textContent = percent + "%";
+      document.getElementById("progress-ring").style.setProperty("--progress", percent + "%");
+      document.getElementById("barfill").style.width = percent + "%";
+      document.getElementById("progress-label").textContent = count + " de " + total + " aulas concluídas";
+      document.getElementById("progress-title").textContent = count === total ? "Treinamento concluído!" : count === 0 ? "Vamos começar?" : "Você está evoluindo!";
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORE, JSON.stringify([...completed])); }
+      catch (error) { console.warn("Não foi possível salvar o progresso neste navegador.", error); }
+      updateProgress();
+    }
+
+    function makeLessonCard(index) {
+      const lesson = lessons[index];
+      const isDone = completed.has(index);
+      const article = document.createElement("article");
+      article.className = "lesson-card" + (isDone ? " is-complete" : "");
+      article.dataset.index = String(index);
+
+      const title = document.createElement("div");
+      title.className = "lesson-title";
+      const number = document.createElement("span");
+      number.className = "lesson-index";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const titleText = document.createElement("span");
+      titleText.textContent = lesson.title;
+      title.append(number, titleText);
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      thumb.setAttribute("role", "button");
+      thumb.setAttribute("tabindex", "0");
+      thumb.setAttribute("aria-label", "Assistir aula " + (index + 1) + ": " + lesson.title);
+
+      const brand = document.createElement("span");
+      brand.className = "thumb-brand";
+      brand.textContent = "DO ZERO AO PORTÃO";
+      const copy = document.createElement("span");
+      copy.className = "thumb-copy";
+      copy.append("AULAS DE");
+      const copyAccent = document.createElement("em");
+      copyAccent.textContent = "PORTÃO";
+      copy.appendChild(copyAccent);
+      const play = document.createElement("span");
+      play.className = "play-icon";
+      play.textContent = "▶";
+      const tag = document.createElement("span");
+      tag.className = "thumb-tag";
+      tag.textContent = "VIDEOAULA";
+      thumb.append(brand, copy, play, tag);
+
+      const actions = document.createElement("div");
+      actions.className = "lesson-actions";
+      const watch = document.createElement("button");
+      watch.className = "watch-btn";
+      watch.type = "button";
+      watch.textContent = "▶ Assistir aula";
+      const mark = document.createElement("button");
+      mark.className = "mark-btn" + (isDone ? " done" : "");
+      mark.type = "button";
+      mark.textContent = isDone ? "✓ Concluída" : "Marcar concluída";
+      actions.append(watch, mark);
+
+      const open = document.createElement("a");
+      open.className = "open-video";
+      open.href = "https://iframe.mediadelivery.net/embed/807012/" + lesson.id + "?autoplay=false&muted=false&responsive=true";
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      open.textContent = "Abrir vídeo em outra aba ↗";
+
+      function playVideo() {
+        if (thumb.classList.contains("playing")) return;
+        thumb.classList.add("playing");
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://iframe.mediadelivery.net/embed/807012/" + lesson.id + "?autoplay=false&loop=false&muted=false&preload=false&responsive=true";
+        iframe.title = lesson.title;
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        thumb.appendChild(iframe);
+        watch.textContent = "Vídeo aberto";
+      }
+
+      thumb.addEventListener("click", playVideo);
+      thumb.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          playVideo();
+        }
+      });
+      watch.addEventListener("click", playVideo);
+      mark.addEventListener("click", () => {
+        if (completed.has(index)) completed.delete(index);
+        else completed.add(index);
+        const done = completed.has(index);
+        article.classList.toggle("is-complete", done);
+        mark.classList.toggle("done", done);
+        mark.textContent = done ? "✓ Concluída" : "Marcar concluída";
+        saveProgress();
+        renderCatalog();
+      });
+
+      article.append(title, thumb, actions, open);
+      return article;
+    }
+
+    function renderCatalog() {
+      const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+      const filter = filterSelect.value;
+      course.replaceChildren();
+      let visibleCount = 0;
+
+      modules.forEach(([number, name, indices]) => {
+        const matching = indices.filter(index => {
+          const matchesText = lessons[index].title.toLocaleLowerCase("pt-BR").includes(query);
+          const matchesStatus = filter === "all" || (filter === "done" ? completed.has(index) : !completed.has(index));
+          return matchesText && matchesStatus;
+        });
+        if (!matching.length) return;
+        visibleCount += matching.length;
+
+        const section = document.createElement("section");
+        section.className = "module";
+        const header = document.createElement("div");
+        header.className = "module-header";
+        const moduleNumber = document.createElement("div");
+        moduleNumber.className = "module-number";
+        moduleNumber.textContent = number;
+        const heading = document.createElement("div");
+        heading.className = "module-heading";
+        const title = document.createElement("h3");
+        title.textContent = name;
+        const subtitle = document.createElement("p");
+        const doneInModule = indices.filter(index => completed.has(index)).length;
+        subtitle.textContent = doneInModule + " de " + indices.length + " aulas concluídas";
+        heading.append(title, subtitle);
+        const count = document.createElement("span");
+        count.className = "module-count";
+        count.textContent = matching.length + (matching.length === 1 ? " aula" : " aulas");
+        header.append(moduleNumber, heading, count);
+
+        const grid = document.createElement("div");
+        grid.className = "lesson-grid";
+        matching.forEach(index => grid.appendChild(makeLessonCard(index)));
+        section.append(header, grid);
+        course.appendChild(section);
+      });
+
+      emptyState.style.display = visibleCount ? "none" : "block";
+    }
+
+    searchInput.addEventListener("input", renderCatalog);
+    filterSelect.addEventListener("change", renderCatalog);
+    document.getElementById("continue-btn").addEventListener("click", () => {
+      const next = lessons.findIndex((lesson, index) => !completed.has(index));
+      const targetIndex = next === -1 ? 0 : next;
+      const card = document.querySelector('.lesson-card[data-index="' + targetIndex + '"]');
+      if (card) card.scrollIntoView({behavior:"smooth", block:"center"});
+      else {
+        searchInput.value = "";
+        filterSelect.value = "all";
+        renderCatalog();
+        requestAnimationFrame(() => document.querySelector('.lesson-card[data-index="' + targetIndex + '"]')?.scrollIntoView({behavior:"smooth", block:"center"}));
+      }
+    });
+    document.getElementById("all-btn").addEventListener("click", () => {
+      searchInput.value = "";
+      filterSelect.value = "all";
+      renderCatalog();
+      document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+    });
+
+    document.getElementById("cert-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("cert-name").value.trim();
+      if (!name) return;
+      const w = window.open("", "_blank");
+      if (!w) { alert("Libere as janelas do navegador para gerar o certificado."); return; }
+      const d = new Date().toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"});
+      w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Arial,sans-serif;color:#14213D}.c{width:297mm;height:210mm;box-sizing:border-box;padding:22mm;border:10mm solid #1D4ED8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.k{letter-spacing:.3em;font-size:13px;color:#1D4ED8;font-weight:700}h1{font-size:44px;margin:10px 0 24px}.n{font-size:34px;font-weight:700;border-bottom:3px solid #FFD21F;padding:0 30px 8px;margin:14px 0}p{font-size:17px;max-width:200mm;line-height:1.5}.d{margin-top:22px;font-size:14px;color:#555}</style></head><body><div class="c"><div class="k">CERTIFICADO DE CONCLUSÃO</div><h1>Do Zero ao Portão Funcionando</h1><p>Certificamos que</p><div class="n"></div><p>concluiu o curso livre Do Zero ao Portão Funcionando: guia ilustrado em 4 etapas (peças, funcionamento, instalação e defeitos) e 28 videoaulas.</p><div class="d"></div></div></body></html>');
+      w.document.close();
+      w.document.querySelector(".n").textContent = name;
+      w.document.querySelector(".d").textContent = d;
+      setTimeout(() => w.print(), 400);
+    });
+
+    updateProgress();
+    renderCatalog();
+  </script>
+</body>
+</html>
