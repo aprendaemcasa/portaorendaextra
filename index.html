@@ -194,6 +194,21 @@ details,summary{text-align:left}
 .mid-cta{margin-top:26px}
 @media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
 :root{--tagbg:#14213d;--tagfg:#ffd21f;--trust:#1f9d55}
+
+/* Prova social */
+.testimonials{background:var(--band2)}
+.testimonials .wrap{max-width:1100px}
+.testimonials .sub{max-width:680px;margin:0 auto 26px;color:var(--mute)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.testimonial{overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:0 8px 22px rgba(20,33,61,.08)}
+.testimonial img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.testimonial-copy{padding:17px 18px 20px}
+.testimonial-copy .stars{color:#e5b800;letter-spacing:2px;font-size:20px;margin-bottom:5px}
+.testimonial-copy h3{margin:0 0 8px;font-size:23px}
+.testimonial-copy p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+.testimonial-proof{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;background:#e1f4e8;color:#176b3b;font-size:12px;font-weight:800}
+@media(max-width:700px){.testimonials-grid{grid-template-columns:minmax(0,1fr);gap:14px}.testimonial-copy{padding:15px}}
+
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -292,6 +307,23 @@ fbq('init','1573290757137188');fbq('track','PageView');
  <div class="wrap">
   <h2>Pra quem é</h2>
   <ul class="pra-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d55"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pra quem nunca mexeu com portão e quer aprender do zero</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d55"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pra quem quer entender o defeito antes de chamar o técnico</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d55"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pra quem quer cuidar do portão de casa sem depender de técnico pra tudo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d55"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pra quem quer aprender um serviço novo para oferecer como renda extra</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d55"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pra quem aprende melhor vendo desenho e vídeo no celular</span></li></ul>
+ </div>
+</section>
+
+
+<section class="band testimonials" id="depoimentos">
+ <div class="wrap">
+  <span class="launch">RELATOS DE ALUNOS</span>
+  <h2>Quem já começou do zero está colocando o aprendizado em prática</h2>
+  <p class="sub">Veja os relatos e as conversas enviadas por alunos que aplicaram o conteúdo do curso.</p>
+  <div class="testimonials-grid">
+   <article class="testimonial"><img src="img/depoimento-1.webp" alt="Depoimento de José sobre a instalação do motor do portão" width="1536" height="1024" loading="lazy" decoding="async"><div class="testimonial-copy"><div class="stars">★★★★★</div><h3>José — instalou o motor do próprio portão</h3><p>“Consegui instalar o motor do meu portão seguindo passo a passo das aulas. Ficou funcionando direitinho e economizei um bom dinheiro que ia gastar com técnico.”</p><span class="testimonial-proof">Instalação concluída</span></div></article>
+   <article class="testimonial"><img src="img/depoimento-2.webp" alt="Depoimento de Eliel sobre testes e diagnóstico na oficina" width="1536" height="1024" loading="lazy" decoding="async"><div class="testimonial-copy"><div class="stars">★★★★★</div><h3>Eliel — começou a identificar defeitos</h3><p>“Comprei sem saber nada e consegui entender direitinho o funcionamento do motor. Já fiz alguns testes e consegui resolver um defeito que estava travando o portão de um cliente.”</p><span class="testimonial-proof">Aplicação prática</span></div></article>
+   <article class="testimonial"><img src="img/depoimento-3.webp" alt="Depoimento de Seu Paulo sobre resolver um problema no motor" width="1536" height="1024" loading="lazy" decoding="async"><div class="testimonial-copy"><div class="stars">★★★★★</div><h3>Seu Paulo — resolveu um problema no motor</h3><p>“Já consegui resolver um problema aqui no motor do meu portão. O curso é muito bem explicado, mesmo para quem nunca mexeu, igual eu. Agora já estou pensando em fazer uns serviços pros vizinhos.”</p><span class="testimonial-proof">Primeiros passos no serviço</span></div></article>
+   <article class="testimonial"><img src="img/depoimento-4.webp" alt="Depoimento de Roberto sobre aprendizado e segurança elétrica" width="1536" height="1024" loading="lazy" decoding="async"><div class="testimonial-copy"><div class="stars">★★★★★</div><h3>Roberto — aprendeu e priorizou a segurança</h3><p>“Comprei sem saber nada e já consegui entender como funciona o motor, as peças e a instalação. O que mais gostei foi a parte da segurança, que ensina a desligar a energia antes de mexer.”</p><span class="testimonial-proof">Aprendizado com segurança</span></div></article>
+  </div>
+  <a class="btn buy mid-cta" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero aprender do zero por R$ 9,90</a>
+  <p class="small" style="margin-top:12px">Relatos e imagens apresentados conforme os materiais enviados pelo responsável pelo produto.</p>
  </div>
 </section>
 
