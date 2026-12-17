@@ -9,7 +9,7 @@
   <title>Área do Aluno | Do Zero ao Portão Funcionando</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       color-scheme:dark;
@@ -135,13 +135,43 @@
     .dl-card h3{font:800 14px Manrope,sans-serif;margin:2px 0 0;line-height:1.3}
     .dl-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5;flex:1}
     .dl-card .btn{width:100%}
-    .cert{margin:36px 0 44px;padding:22px 25px;background:linear-gradient(135deg,#192941,#111b2b);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-    .cert h2{font:800 18px Manrope,sans-serif;margin:0 0 5px}.cert p{font-size:12px;color:#aab8ca;margin:0}
-    .cert form{display:flex;gap:8px;flex-wrap:wrap}
-    .cert input{background:#0c1522;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font-size:13px;min-width:230px}
-    .cert-note{grid-column:1/-1;font-size:11px;color:var(--muted)}
+    .cert{position:relative;margin:40px 0 48px;padding:30px;border-radius:22px;background:radial-gradient(circle at 92% 0,#f7b92833,transparent 42%),linear-gradient(135deg,#1d2f4b,#111b2b 60%);border:1px solid #f7b92866;box-shadow:0 0 0 1px #f7b92818 inset,0 24px 60px #0007,0 0 46px #f7b92814;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;overflow:hidden}
+    .cert:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e49a0b,#ffd36b,#e49a0b)}
+    .cert-badge{display:inline-flex;align-items:center;gap:8px;background:#f7b9281f;border:1px solid #f7b92855;color:var(--accent-2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:14px}
+    .cert h2{font:800 clamp(22px,2.6vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+    .cert h2 span{color:var(--accent)}
+    .cert-lead{font-size:14px;color:#c3cfde;margin:0 0 16px;line-height:1.65}
+    .cert-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px}
+    .cert-list li{font-size:13px;color:#dbe5f1;display:flex;gap:9px;align-items:flex-start}
+    .cert-list li:before{content:"✓";color:var(--green);font-weight:900}
+    .cert-progress{font-size:12px;color:var(--muted);margin:0 0 14px}
+    .cert-progress b{color:var(--accent-2)}
+    .cert form{display:flex;gap:9px;flex-wrap:wrap}
+    .cert input{flex:1;min-width:200px;background:#0b1422;border:1px solid #f7b92855;border-radius:12px;padding:14px 14px;color:var(--text);font-size:15px;outline:none}
+    .cert input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f7b92826}
+    .cert .btn-cert{padding:14px 18px;font-size:14px;border-radius:12px;box-shadow:0 8px 24px #f7b92840}
+    .cert-preview{position:relative;border-radius:14px;background:#0b1422;padding:10px;border:1px solid var(--line);box-shadow:0 18px 40px #0008;transform:rotate(-1.2deg)}
+    .cert-preview img{display:block;width:100%;height:auto;border-radius:8px;aspect-ratio:1414/1000;background:#f8f3e6}
+    .cert-preview figcaption{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+    .cert-note{grid-column:1/-1;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+    .cert-modal{position:fixed;inset:0;z-index:100;background:#040810e6;display:none;align-items:center;justify-content:center;padding:18px}
+    .cert-modal.open{display:flex}
+    .cert-dialog{width:min(980px,100%);max-height:100%;overflow:auto;background:#101a29;border:1px solid #f7b92855;border-radius:18px;padding:18px}
+    .cert-dialog h3{font:800 17px Manrope,sans-serif;margin:0 0 4px}
+    .cert-dialog p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .cert-dialog img{display:block;width:100%;max-width:calc((100vh - 230px) * 1.414);height:auto;margin:0 auto;border-radius:8px;background:#f8f3e6}
+    .cert-dialog-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+    .cert-dialog-actions .btn{flex:1;min-width:150px;padding:13px 14px;font-size:13px}
+    #cert-print{display:none}
+    @media print{
+      @page{size:A4 landscape;margin:0}
+      html,body{margin:0!important;padding:0!important;background:#fff!important}
+      body>*:not(#cert-print){display:none!important}
+      #cert-print{display:block!important;margin:0}
+      #cert-print img{display:block;width:297mm;height:209mm;object-fit:contain;page-break-inside:avoid}
+    }
     @media(max-width:900px){.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:640px){.dl-grid{gap:11px}.cert{grid-template-columns:1fr;padding:20px}.cert input{min-width:0;flex:1}}
+    @media(max-width:640px){.dl-grid{gap:11px}.cert{grid-template-columns:1fr;padding:22px 18px;gap:20px}.cert input{min-width:0;width:100%}.cert form .btn{width:100%}.cert-preview{transform:none;order:-1}.cert-dialog{padding:14px}}
     @media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{grid-template-columns:1fr 1fr}}
     @media(max-width:640px){
       .topbar{height:59px}.topbar-inner,.container{width:calc(100% - 28px)}
@@ -205,6 +235,7 @@
         <div class="quick-actions">
           <button class="btn btn-primary" type="button" id="continue-btn">▶ Continuar aulas</button>
           <button class="btn btn-secondary" type="button" id="all-btn">Ver conteúdo</button>
+          <a class="btn btn-secondary" href="#certificado">🏅 Meu certificado</a>
         </div>
       </div>
     </section>
@@ -252,18 +283,42 @@
       <div id="course"></div>
       <div class="empty-state" id="empty-state">Nenhuma aula encontrada. Tente outro termo ou filtro.</div>
     </section>
-    <section class="cert" aria-label="Certificado">
+    <section class="cert" id="certificado" aria-label="Certificado">
       <div>
-        <div class="section-label">CERTIFICADO</div>
-        <h2>Seu certificado de conclusão</h2>
-        <p>Quando terminar as aulas, escreva seu nome e gere o certificado para imprimir ou salvar em PDF.</p>
+        <div class="cert-badge">🏅 CERTIFICADO DE CONCLUSÃO</div>
+        <h2>Terminou as aulas? <span>Gere seu certificado.</span></h2>
+        <p class="cert-lead">Escreva seu nome do jeito que quer que apareça. O certificado sai com seu nome, a data e o conteúdo do curso, pronto para baixar como imagem ou salvar em PDF.</p>
+        <ul class="cert-list">
+          <li>Modelo em A4 deitado, com moldura e selo</li>
+          <li>Baixe a imagem no celular ou salve em PDF pela impressão</li>
+          <li>Gere de novo quando quiser, sem custo</li>
+        </ul>
+        <p class="cert-progress" id="cert-progress">Você concluiu <b>0 de 61</b> aulas.</p>
+        <form id="cert-form"><input id="cert-name" type="text" placeholder="Seu nome completo" aria-label="Seu nome completo" required maxlength="60" autocomplete="name"><button class="btn btn-primary btn-cert" type="submit">🏅 Gerar meu certificado</button></form>
       </div>
-      <form id="cert-form"><input id="cert-name" type="text" placeholder="Seu nome completo" aria-label="Seu nome completo" required maxlength="70"><button class="btn btn-primary" type="submit">Gerar certificado</button></form>
+      <figure class="cert-preview" style="margin:0">
+        <img id="cert-preview-img" alt="Prévia do certificado de conclusão" width="1414" height="1000">
+        <figcaption>Prévia: seu nome aparece aqui</figcaption>
+      </figure>
       <div class="cert-note">O certificado é de conclusão do curso livre Do Zero ao Portão Funcionando. Ele não é diploma técnico nem registro profissional.</div>
     </section>
   </main>
 
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="cert-dialog">
+      <h3 id="cert-modal-title">Seu certificado está pronto</h3>
+      <p>Toque em baixar para salvar a imagem. Para PDF, use imprimir e escolha salvar como PDF.</p>
+      <img id="cert-full-img" alt="Certificado de conclusão">
+      <div class="cert-dialog-actions">
+        <button class="btn btn-primary" type="button" id="cert-download">⬇ Baixar imagem</button>
+        <button class="btn btn-secondary" type="button" id="cert-print-btn">🖨 Imprimir ou salvar PDF</button>
+        <button class="btn btn-secondary" type="button" id="cert-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <footer><strong>DO ZERO AO PORTÃO FUNCIONANDO</strong><p>© 2026 · Todos os direitos reservados.</p></footer>
+  <div id="cert-print"><img id="cert-print-img" alt=""></div>
 
   <script>
     const lessons = [
@@ -364,6 +419,8 @@
       document.getElementById("barfill").style.width = percent + "%";
       document.getElementById("progress-label").textContent = count + " de " + total + " aulas concluídas";
       document.getElementById("progress-title").textContent = count === total ? "Treinamento concluído!" : count === 0 ? "Vamos começar?" : "Você está evoluindo!";
+      const cp = document.getElementById("cert-progress");
+      if (cp) cp.innerHTML = count === total ? "Você concluiu <b>todas as " + total + " aulas</b>. Parabéns!" : "Você concluiu <b>" + count + " de " + total + "</b> aulas.";
     }
 
     function saveProgress() {
@@ -539,19 +596,249 @@
       document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
     });
 
+    // ===== Certificado (gerado em canvas, sem janela pop-up) =====
+    const CERT_W = 2000, CERT_H = 1414;
+    const CERT_NAME_KEY = "gpez_cert_name";
+    const NAVY = "#0f2340", GOLD = "#b8892a", GOLD_LIGHT = "#e4c46e", INK = "#33405a";
+    let certFontsReady = null;
+
+    function loadCertFonts() {
+      if (certFontsReady) return certFontsReady;
+      const wanted = ['700 80px "Playfair Display"', 'italic 700 80px "Playfair Display"', '800 40px Manrope', '500 30px "DM Sans"', '700 30px "DM Sans"'];
+      const loads = (document.fonts && document.fonts.load) ? Promise.all(wanted.map(f => document.fonts.load(f).catch(() => null))) : Promise.resolve();
+      const timeout = new Promise(resolve => setTimeout(resolve, 2500));
+      certFontsReady = Promise.race([loads, timeout]).catch(() => null);
+      return certFontsReady;
+    }
+
+    function spacedText(ctx, text, x, y, spacing) {
+      const chars = Array.from(text);
+      const widths = chars.map(c => ctx.measureText(c).width);
+      const full = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      let cx = x - full / 2;
+      const align = ctx.textAlign;
+      ctx.textAlign = "left";
+      chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += widths[i] + spacing; });
+      ctx.textAlign = align;
+    }
+
+    function wrapCentered(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      const lines = [];
+      let line = "";
+      words.forEach(word => {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+        else line = test;
+      });
+      if (line) lines.push(line);
+      lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+      return lines.length;
+    }
+
+    function corner(ctx, x, y, sx, sy) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+      ctx.strokeStyle = GOLD;
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(0, 0); ctx.lineTo(120, 0); ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(18, 90); ctx.lineTo(18, 18); ctx.lineTo(90, 18); ctx.stroke();
+      ctx.fillStyle = GOLD;
+      ctx.beginPath(); ctx.moveTo(34, 22); ctx.lineTo(46, 34); ctx.lineTo(34, 46); ctx.lineTo(22, 34); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSeal(ctx, cx, cy, r) {
+      ctx.save();
+      // raios dourados
+      ctx.fillStyle = GOLD;
+      ctx.beginPath();
+      const spikes = 36;
+      for (let i = 0; i < spikes * 2; i++) {
+        const rr = i % 2 === 0 ? r : r * 0.9;
+        const a = (Math.PI * i) / spikes;
+        ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.fill();
+      const grad = ctx.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r * .85);
+      grad.addColorStop(0, "#f6dc8c"); grad.addColorStop(1, "#b8892a");
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff5d6"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = NAVY;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.5, 0, Math.PI * 2); ctx.fill();
+      // texto em volta
+      ctx.fillStyle = NAVY;
+      ctx.font = '800 17px Manrope, Arial, sans-serif';
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const chars = Array.from("CURSO LIVRE  •  CONCLUSÃO  •  ");
+      const widths = chars.map(c => ctx.measureText(c).width + 2.2);
+      const totalW = widths.reduce((a, b) => a + b, 0);
+      let angle = -Math.PI / 2;
+      chars.forEach((c, i) => {
+        const half = (widths[i] / totalW) * Math.PI;
+        angle += half;
+        ctx.save();
+        ctx.translate(cx + Math.cos(angle) * r * 0.625, cy + Math.sin(angle) * r * 0.625);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.fillText(c, 0, 0);
+        ctx.restore();
+        angle += half;
+      });
+      ctx.fillStyle = GOLD_LIGHT;
+      ctx.font = '800 54px Manrope, Arial, sans-serif';
+      ctx.fillText("DZ", cx, cy - 6);
+      ctx.font = '700 16px Manrope, Arial, sans-serif';
+      ctx.fillText("★ ★ ★", cx, cy + 34);
+      ctx.restore();
+    }
+
+    function drawCertificate(canvas, name, dateText) {
+      const ctx = canvas.getContext("2d");
+      const scale = canvas.width / CERT_W;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      const W = CERT_W, H = CERT_H, cx = W / 2;
+
+      // fundo papel
+      const bg = ctx.createRadialGradient(cx, H * .45, 100, cx, H * .45, W * .75);
+      bg.addColorStop(0, "#fffdf7"); bg.addColorStop(1, "#f3ead3");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      // marca d'água suave
+      ctx.save();
+      ctx.globalAlpha = .045; ctx.fillStyle = NAVY;
+      ctx.font = '800 520px Manrope, Arial, sans-serif';
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("DZ", cx, H * .52);
+      ctx.restore();
+
+      // molduras
+      ctx.fillStyle = NAVY;
+      ctx.fillRect(0, 0, W, 34); ctx.fillRect(0, H - 34, W, 34); ctx.fillRect(0, 0, 34, H); ctx.fillRect(W - 34, 0, 34, H);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.strokeRect(58, 58, W - 116, H - 116);
+      ctx.lineWidth = 1.5; ctx.strokeRect(76, 76, W - 152, H - 152);
+      corner(ctx, 96, 96, 1, 1); corner(ctx, W - 96, 96, -1, 1); corner(ctx, 96, H - 96, 1, -1); corner(ctx, W - 96, H - 96, -1, -1);
+
+      ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      // cabeçalho
+      ctx.fillStyle = GOLD; ctx.font = '700 26px Manrope, Arial, sans-serif';
+      spacedText(ctx, "DO ZERO AO PORTÃO FUNCIONANDO", cx, 205, 8);
+      ctx.fillStyle = NAVY; ctx.font = '700 150px "Playfair Display", Georgia, serif';
+      spacedText(ctx, "CERTIFICADO", cx, 360, 10);
+      ctx.fillStyle = GOLD; ctx.font = '800 34px Manrope, Arial, sans-serif';
+      spacedText(ctx, "DE CONCLUSÃO", cx, 425, 14);
+      // ornamento
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - 260, 470); ctx.lineTo(cx - 30, 470); ctx.moveTo(cx + 30, 470); ctx.lineTo(cx + 260, 470); ctx.stroke();
+      ctx.fillStyle = GOLD;
+      ctx.beginPath(); ctx.moveTo(cx, 458); ctx.lineTo(cx + 12, 470); ctx.lineTo(cx, 482); ctx.lineTo(cx - 12, 470); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = INK; ctx.font = '500 36px "DM Sans", Arial, sans-serif';
+      ctx.fillText("Certificamos que", cx, 560);
+
+      // nome (ajusta o tamanho para caber)
+      const shown = (name || "").trim() || "Seu nome aqui";
+      let size = 112;
+      ctx.font = 'italic 700 ' + size + 'px "Playfair Display", Georgia, serif';
+      while (ctx.measureText(shown).width > 1440 && size > 46) {
+        size -= 4;
+        ctx.font = 'italic 700 ' + size + 'px "Playfair Display", Georgia, serif';
+      }
+      ctx.fillStyle = name ? NAVY : "#9aa3b5";
+      ctx.fillText(shown, cx, 700);
+      const lineW = Math.min(Math.max(ctx.measureText(shown).width + 120, 900), 1520);
+      const lg = ctx.createLinearGradient(cx - lineW / 2, 0, cx + lineW / 2, 0);
+      lg.addColorStop(0, "rgba(184,137,42,0)"); lg.addColorStop(.15, GOLD); lg.addColorStop(.85, GOLD); lg.addColorStop(1, "rgba(184,137,42,0)");
+      ctx.fillStyle = lg; ctx.fillRect(cx - lineW / 2, 738, lineW, 4);
+
+      ctx.fillStyle = INK; ctx.font = '500 34px "DM Sans", Arial, sans-serif';
+      wrapCentered(ctx, "concluiu o curso livre Do Zero ao Portão Funcionando, com o guia ilustrado em 4 etapas (peças, funcionamento, instalação e defeitos) e 61 videoaulas em 8 módulos.", cx, 830, 1360, 52);
+
+      // rodapé: data | selo | curso
+      const baseY = 1170;
+      ctx.strokeStyle = NAVY; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(300, baseY); ctx.lineTo(760, baseY); ctx.moveTo(W - 760, baseY); ctx.lineTo(W - 300, baseY); ctx.stroke();
+      ctx.fillStyle = NAVY; ctx.font = '700 34px "DM Sans", Arial, sans-serif';
+      ctx.fillText(dateText, 530, baseY - 22);
+      ctx.font = 'italic 700 40px "Playfair Display", Georgia, serif';
+      ctx.fillText("Do Zero ao Portão Funcionando", W - 530, baseY - 22);
+      ctx.fillStyle = "#6b7590"; ctx.font = '700 22px Manrope, Arial, sans-serif';
+      spacedText(ctx, "DATA DE EMISSÃO", 530, baseY + 42, 4);
+      spacedText(ctx, "COORDENAÇÃO DO CURSO", W - 530, baseY + 42, 4);
+      drawSeal(ctx, cx, baseY - 40, 125);
+
+      ctx.fillStyle = "#7b849a"; ctx.font = '500 21px "DM Sans", Arial, sans-serif';
+      ctx.fillText("Certificado de curso livre. Não é diploma técnico nem registro profissional.", cx, H - 112);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+
+    function certDate() {
+      try { return new Date().toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}); }
+      catch (error) { const d = new Date(); return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+    }
+
+    function makeCertCanvas(name, width) {
+      const c = document.createElement("canvas");
+      c.width = width; c.height = Math.round(width * CERT_H / CERT_W);
+      drawCertificate(c, name, certDate());
+      return c;
+    }
+
+    const certInput = document.getElementById("cert-name");
+    const certPreview = document.getElementById("cert-preview-img");
+    const certModal = document.getElementById("cert-modal");
+    const certFull = document.getElementById("cert-full-img");
+    const certPrintImg = document.getElementById("cert-print-img");
+    let certBlobUrl = null, certFileName = "certificado.png", previewTimer = null;
+
+    function renderPreview() {
+      try { certPreview.src = makeCertCanvas(certInput.value, 900).toDataURL("image/jpeg", 0.85); }
+      catch (error) { console.warn("Prévia do certificado indisponível.", error); }
+    }
+    try { const savedName = localStorage.getItem(CERT_NAME_KEY); if (savedName) certInput.value = savedName; } catch (error) {}
+    loadCertFonts().then(renderPreview);
+    certInput.addEventListener("input", () => { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 250); });
+
+    function closeCertModal() { certModal.classList.remove("open"); document.body.style.overflow = ""; }
+
     document.getElementById("cert-form").addEventListener("submit", event => {
       event.preventDefault();
-      const name = document.getElementById("cert-name").value.trim();
-      if (!name) return;
-      const w = window.open("", "_blank");
-      if (!w) { alert("Libere as janelas do navegador para gerar o certificado."); return; }
-      const d = new Date().toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"});
-      w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Arial,sans-serif;color:#14213D}.c{width:297mm;height:210mm;box-sizing:border-box;padding:22mm;border:10mm solid #1D4ED8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.k{letter-spacing:.3em;font-size:13px;color:#1D4ED8;font-weight:700}h1{font-size:44px;margin:10px 0 24px}.n{font-size:34px;font-weight:700;border-bottom:3px solid #FFD21F;padding:0 30px 8px;margin:14px 0}p{font-size:17px;max-width:200mm;line-height:1.5}.d{margin-top:22px;font-size:14px;color:#555}</style></head><body><div class="c"><div class="k">CERTIFICADO DE CONCLUSÃO</div><h1>Do Zero ao Portão Funcionando</h1><p>Certificamos que</p><div class="n"></div><p>concluiu o curso livre Do Zero ao Portão Funcionando: guia ilustrado em 4 etapas (peças, funcionamento, instalação e defeitos) e 61 videoaulas.</p><div class="d"></div></div></body></html>');
-      w.document.close();
-      w.document.querySelector(".n").textContent = name;
-      w.document.querySelector(".d").textContent = d;
-      setTimeout(() => w.print(), 400);
+      const name = certInput.value.replace(/\s+/g, " ").trim();
+      if (!name) { certInput.focus(); return; }
+      try { localStorage.setItem(CERT_NAME_KEY, name); } catch (error) {}
+      const btn = event.submitter || document.querySelector(".btn-cert");
+      if (btn) btn.disabled = true;
+      loadCertFonts().then(() => {
+        const canvas = makeCertCanvas(name, 2000);
+        const dataUrl = canvas.toDataURL("image/png");
+        certFull.src = dataUrl;
+        certPrintImg.src = dataUrl;
+        certFileName = "Certificado-" + name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + ".png";
+        if (certBlobUrl) { URL.revokeObjectURL(certBlobUrl); certBlobUrl = null; }
+        if (canvas.toBlob) canvas.toBlob(blob => { if (blob) certBlobUrl = URL.createObjectURL(blob); }, "image/png");
+        certModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderPreview();
+      }).catch(error => {
+        console.error(error);
+        alert("Não foi possível gerar o certificado neste navegador. Tente pelo Chrome.");
+      }).finally(() => { if (btn) btn.disabled = false; });
     });
+
+    document.getElementById("cert-download").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = certBlobUrl || certFull.src;
+      a.download = certFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    document.getElementById("cert-print-btn").addEventListener("click", () => { window.print(); });
+    document.getElementById("cert-close").addEventListener("click", closeCertModal);
+    certModal.addEventListener("click", event => { if (event.target === certModal) closeCertModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && certModal.classList.contains("open")) closeCertModal(); });
 
     updateProgress();
     renderCatalog();
