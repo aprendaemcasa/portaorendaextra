@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Do Zero ao Portão Funcionando — comece pela aula 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#14213d,#eef1f6);--mute:light-dark(#4a5568,#b8c0cc);--y:#ffd21f;--hero:light-dark(#ffd21f,#1b2130);--heroink:light-dark(#14213d,#ffffff);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#e3e6ec,#2c3446);--band2:light-dark(#f3f4f7,#151a26);--g:#1f9d55;--gd:#157a40}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;padding-bottom:84px}
+.w{max-width:560px;margin:0 auto;padding:0 18px}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;letter-spacing:.2px}
+.hero{background:var(--hero);color:var(--heroink);padding:26px 0 24px;text-align:center}
+.tag{display:inline-block;background:#14213d;color:var(--y);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+h1{font-size:40px;font-weight:800}
+.sub{font-size:17px;margin:10px auto 16px;max-width:30em}
+.hero img{width:130px;height:auto;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.25);margin:4px auto 16px;display:block}
+.buy{display:block;background:var(--g);color:#fff;text-decoration:none;font-weight:800;font-size:18px;text-align:center;padding:16px 14px;border-radius:12px;box-shadow:0 5px 0 var(--gd)}
+.buy:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gd)}
+.note{font-size:13px;margin-top:10px;opacity:.85}
+section{padding:26px 0}
+h2{font-size:30px;font-weight:800;margin-bottom:14px;text-align:center}
+.obj{display:grid;gap:12px}
+.o{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 58px;position:relative}
+.o b{display:block;font-size:17px;margin-bottom:2px}
+.o p{color:var(--mute);font-size:15px}
+.n{position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#14213d;color:var(--y);font-weight:800;display:grid;place-items:center}
+.band{background:var(--band2)}
+ul.ck{list-style:none;padding:0;display:grid;gap:8px}
+ul.ck li{padding-left:30px;position:relative;font-size:15.5px}
+ul.ck li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tipos{margin-top:12px;font-size:14.5px;color:var(--mute);text-align:center}
+.price{background:var(--card);border:2px solid var(--y);border-radius:16px;padding:18px;text-align:center}
+.de{color:var(--mute);font-size:16px}.de s{color:#e5484d}
+.por{font-family:"Barlow Condensed",Inter,sans-serif;font-size:64px;font-weight:800;line-height:1;color:var(--g);margin:4px 0}
+.pg{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.gar{display:flex;gap:10px;align-items:center;text-align:left;background:var(--band2);border-radius:12px;padding:12px;margin-top:14px;font-size:14.5px}
+.gar span{font-size:26px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:24px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:2px;top:-2px;font-size:22px}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);font-size:15px;margin-top:6px}
+footer{text-align:center;font-size:12.5px;color:var(--mute);padding:22px 0 10px}
+.fix{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:9}
+.fix.on{transform:none}
+.fix .buy{max-width:560px;margin:0 auto;font-size:17px;padding:14px}
+@media(min-width:700px){h1{font-size:48px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="w">
+  <span class="tag">Antes de sair, uma coisa só</span>
+  <h1>Espera — você não precisa saber nada pra começar</h1>
+  <p class="sub">A aula 1 começa do zero, direto no seu celular, no seu tempo.</p>
+  <img src="../img/capa-guia.webp" alt="Capa do guia Do Zero ao Portão Funcionando" width="150" height="200">
+  <a class="buy" id="b1" href="https://ggcheckout.app/checkout/v5/Z8mTCGeh3DcHcmBAMtADii">Quero começar pela aula 1 — <span style="white-space:nowrap">R$&nbsp;9,90</span></a>
+  <p class="note">Pagamento único · Pix ou cartão · 7 dias de garantia</p>
+ </div>
+</header>
+
+<section>
+ <div class="w">
+  <h2>Travou em alguma dessas?</h2>
+  <div class="obj">
+   <div class="o"><span class="n">1</span><b>“Nunca mexi num portão”</b><p>Não precisa. A aula 1 apresenta as peças antes de qualquer conserto. Ninguém começa pelo meio: primeiro as peças, depois o funcionamento, a instalação e os defeitos.</p></div>
+   <div class="o"><span class="n">2</span><b>“Não tenho tempo”</b><p>Uma aula por dia, pelo celular, onde você estiver. Sem horário fixo e com acesso vitalício: você vai no seu ritmo.</p></div>
+   <div class="o"><span class="n">3</span><b>“E se eu não gostar?”</b><p>Você tem 7 dias de garantia. Não gostou, recebe 100% de volta, sem burocracia.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>O que você recebe</h2>
+  <ul class="ck">
+   <li>61 videoaulas em 8 módulos, pra assistir no celular</li>
+   <li>Guia ilustrado em 4 etapas: peças, funcionamento, instalação e defeitos</li>
+   <li>20 fichas de defeito: ache o problema pelo sintoma</li>
+   <li>Bônus 1: destravar o portão sem energia</li>
+   <li>Bônus 2: fim de curso no ponto certo</li>
+   <li>Bônus 3: multímetro no portão, 7 testes</li>
+   <li>Certificado de conclusão e acesso vitalício</li>
+  </ul>
+  <p class="tipos">Serve para portão deslizante, basculante e pivotante.</p>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="price">
+   <p class="de">De <s>R$ 67</s> por</p>
+   <p class="por">R$ 9,90</p>
+   <p class="pg">Pagamento único · Pix ou cartão</p>
+   <a class="buy" id="b2" href="https://ggcheckout.app/checkout/v5/Z8mTCGeh3DcHcmBAMtADii">Quero começar pela aula 1 — <span style="white-space:nowrap">R$&nbsp;9,90</span></a>
+   <div class="gar"><span>🛡️</span><div><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso e receba 100% de volta.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>Perguntas rápidas</h2>
+  <details><summary>Preciso saber alguma coisa antes?</summary><p>Não. A aula 1 começa do zero, mostrando o nome e a função de cada peça do portão.</p></details>
+  <details><summary>Assisto onde?</summary><p>No celular, onde você estiver. O acesso chega assim que o pagamento é aprovado.</p></details>
+  <details><summary>Por quanto tempo tenho acesso?</summary><p>Para sempre. O acesso é vitalício, então você pode rever as aulas quando quiser.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso e receba 100% do valor de volta.</p></details>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <a class="buy" id="b3" href="https://ggcheckout.app/checkout/v5/Z8mTCGeh3DcHcmBAMtADii">Quero começar pela aula 1 — <span style="white-space:nowrap">R$&nbsp;9,90</span></a>
+  <p class="note" style="text-align:center">Pagamento único · Pix ou cartão · 7 dias de garantia</p>
+ </div>
+</section>
+
+<footer><div class="w">Do Zero ao Portão Funcionando · Produto digital · Pagamento processado pela ggCheckout</div></footer>
+
+<div class="fix" id="fix"><a class="buy" id="b4" href="https://ggcheckout.app/checkout/v5/Z8mTCGeh3DcHcmBAMtADii">Quero começar pela aula 1 — <span style="white-space:nowrap">R$&nbsp;9,90</span></a></div>
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1573290757137188');fbq('track','PageView');
+fbq('trackCustom','BackRedirectView');
+</script>
+<script>
+/* Checkout: mesmo link da página de vendas. Repassa UTMs e fbclid da URL atual. */
+const CHECKOUT="https://ggcheckout.app/checkout/v5/Z8mTCGeh3DcHcmBAMtADii";
+const q=new URLSearchParams(location.search);
+const u=new URL(CHECKOUT);
+q.forEach((v,k)=>{if(/^(utm_|fbclid$|src$|sck$|xcod$)/.test(k)&&v)u.searchParams.set(k,v)});
+document.querySelectorAll('.buy').forEach(b=>{
+ b.href=u.toString();
+ b.addEventListener('click',()=>{if(window.fbq){fbq('trackCustom','BackRedirectClick');fbq('track','InitiateCheckout',{value:9.90,currency:'BRL'})}});
+});
+/* Botão fixo aparece só depois do primeiro botão sair da tela. Nenhum script segura a pessoa aqui. */
+const fix=document.getElementById('fix'),b1=document.getElementById('b1'),b3=document.getElementById('b3');
+if('IntersectionObserver' in window){
+ let v1=true,v3=false;
+ const upd=()=>fix.classList.toggle('on',!v1&&!v3);
+ new IntersectionObserver(e=>{v1=e[0].isIntersecting;upd()}).observe(b1);
+ new IntersectionObserver(e=>{v3=e[0].isIntersecting;upd()}).observe(b3);
+}
+</script>
+</body>
+</html>
