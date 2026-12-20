@@ -216,6 +216,14 @@ details,summary{text-align:left}
 .testimonial-proof{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;background:#e1f4e8;color:#176b3b;font-size:12px;font-weight:800}
 @media(max-width:700px){.testimonials-grid{grid-template-columns:minmax(0,1fr);gap:14px}.testimonial-copy{padding:15px}}
 
+.sticky{transition:transform .2s ease,opacity .2s ease}
+.sticky.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+@media(max-width:800px){
+ .hero{padding-top:28px}
+ .hero .mock{order:0;width:min(340px,92%);margin-top:8px}
+ .get li{padding:10px}
+ .get b{font-size:20px}
+}
 </style>
 <style>
 .paynote{margin:10px 0 0;font-size:14px;font-weight:800;color:var(--mute)}
@@ -248,9 +256,9 @@ fbq('track','ViewContent',{content_name:'Guia de Portão Eletrônico do Zero',va
 <section class="band hero">
  <div class="wrap">
   <div>
-   <ul class="chips"><li>do zero</li><li>guia ilustrado</li><li>61 videoaulas</li></ul>
-   <h1 id="h1">Nunca mexeu com portão eletrônico? Aprenda do zero, das peças ao portão funcionando</h1>
-   <p class="lead" id="lead">Não precisa saber nada antes. Com desenho e vídeo, você conhece as peças, entende como o portão funciona, instala o motor e acha o defeito pelo sintoma.</p>
+   <ul class="chips"><li>aula 1 no celular</li><li>do zero</li><li>no seu tempo</li></ul>
+   <h1 id="h1">Nunca mexeu com portão eletrônico? Comece pela aula 1, no celular</h1>
+   <p class="lead" id="lead">Você não precisa saber nada antes. A aula 1 começa do zero, direto no seu celular e no seu tempo: primeiro as peças, depois o funcionamento, a instalação e os defeitos.</p>
    <ul class="get">
     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#ffd21f"/><rect x="11" y="8" width="22" height="28" rx="3" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M15 15h14M15 20h14M15 25h9" stroke="#14213d" stroke-width="2" stroke-linecap="round"/></svg><div><b>Guia ilustrado</b><span>4 etapas + 20 fichas de defeito</span></div></li>
     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e4ecfc"/><rect x="7" y="11" width="30" height="22" rx="5" fill="#1d4ed8"/><path d="M19 17v10l9-5z" fill="#fff"/></svg><div><b>61 videoaulas</b><span>em 8 módulos, no celular</span></div></li>
@@ -399,6 +407,14 @@ fbq('track','ViewContent',{content_name:'Guia de Portão Eletrônico do Zero',va
  </div>
 </section>
 
+<section class="band final">
+ <div class="wrap">
+  <h2>Comece pela aula 1 hoje</h2>
+  <p class="lead">Do zero, no celular e no seu tempo. Pagamento único no Pix, acesso na hora e garantia de 7 dias.</p>
+  <a class="btn buy pulse" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero começar do zero por R$ 9,90</a>
+ </div>
+</section>
+
 <footer><p>Do Zero ao Portão Funcionando é um guia digital em PDF com acesso a videoaulas.</p></footer>
 
 <div class="sticky"><span class="p">R$ 9,90</span><a class="btn buy" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">Quero começar</a></div>
@@ -424,7 +440,7 @@ const A={
  rendaextra:["Aprenda portão eletrônico do zero e comece a pegar os primeiros serviços no seu bairro","Com desenho e vídeo, você conhece as peças, entende o funcionamento, instala o motor e acha o defeito pelo sintoma."],
  tecnico:["Antes de pagar caro só para olharem seu portão, entenda o defeito você mesmo","20 fichas de defeito pelo sintoma, com os testes na ordem. O que é serviço de técnico vem marcado."],
  defeito:["Seu portão travou? Ache o defeito pelo sintoma, com 20 fichas passo a passo","Cada ficha mostra as causas mais comuns e os testes na ordem, do mais simples ao mais trabalhoso."],
- semtempo:["Uma aula por vez, no celular, no seu ritmo — do zero ao portão funcionando","61 videoaulas em 8 módulos e um guia ilustrado em 4 etapas: peças, funcionamento, instalação e defeitos."]
+ semtempo:["Sem tempo pra curso? Faça uma aula no intervalo, pelo celular","A aula 1 começa do zero e você avança no seu ritmo: peças, funcionamento, instalação e defeitos, sem horário fixo."]
 };
 const ang=new URLSearchParams(location.search).get('angulo');
 if(A[ang]){$('h1').textContent=A[ang][0];$('lead').textContent=A[ang][1]}
@@ -457,6 +473,14 @@ const faq=[
  ["E se eu não gostar?","Você tem 7 dias de garantia. Peça o reembolso pela plataforma e receba o valor de volta."]
 ];
 $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* botão fixo: some enquanto qualquer outro botão de compra estiver visível na tela */
+const sticky=document.querySelector('.sticky');
+if(sticky&&'IntersectionObserver' in window){
+ const vis=new Set();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));sticky.classList.toggle('hide',vis.size>0)});
+ document.querySelectorAll('.buy').forEach(b=>{if(!sticky.contains(b))io.observe(b)});
+}
 
 document.querySelectorAll('.buy').forEach(b=>{
  if(CHECKOUT){
