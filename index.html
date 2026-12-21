@@ -288,6 +288,17 @@ fbq('track','ViewContent',{content_name:'Guia de Portão Eletrônico do Zero',va
  </div>
 </section>
 
+<section class="band vsl" id="vsl">
+ <style>.vsl{background:#0f1522;color:#fff;text-align:center}.vsl h2{color:#fff;margin:0 0 8px}.vsl .sub{max-width:560px;margin:0 auto 20px;color:#c9d1e0}.vsl-box{position:relative;max-width:560px;margin:0 auto 22px;aspect-ratio:1/1;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.35)}.vsl-box video{width:100%;height:100%;display:block;object-fit:cover;background:#000}.vsl-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--g);box-shadow:0 0 0 10px rgba(255,255,255,.18);cursor:pointer;display:flex;align-items:center;justify-content:center}.vsl-play svg{width:34px;height:34px;margin-left:6px}.vsl-box.on .vsl-play{display:none}.vsl .btn{margin:0 auto}</style>
+ <h2>Veja por dentro da área de alunos</h2>
+ <p class="sub">61 videoaulas, guia ilustrado, 20 fichas de defeito e 3 bônus organizados para você começar do zero.</p>
+ <div class="vsl-box">
+  <video id="vslv" controls playsinline preload="none" data-src="https://vz-6c3d30b0-c02.b-cdn.net/d6899771-2c94-4767-ae10-c785c6227f72/play_720p.mp4" data-poster="https://vz-6c3d30b0-c02.b-cdn.net/d6899771-2c94-4767-ae10-c785c6227f72/thumbnail.jpg" aria-label="Vídeo: veja por dentro da área de alunos do Do Zero ao Portão Funcionando" title="Veja por dentro da área de alunos">Seu navegador não reproduz este vídeo.</video>
+  <button class="vsl-play" type="button" aria-label="Assistir ao vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg></button>
+ </div>
+ <a class="btn buy pulse" href="https://pay.wiapy.com/K1NwkQ77Vnod" target="_blank" rel="noopener">QUERO COMEÇAR PELA AULA 1</a>
+</section>
+
 <section class="band area" id="area-do-aluno">
  <style>.area{background:var(--band2)}.area .wrap{max-width:960px}.area .sub{max-width:640px;margin:0 auto 22px;color:var(--mute)}.area-shots{display:grid;gap:22px}.area-shot{margin:0;background:#0b1220;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.area-shot img{width:100%;height:auto;border-radius:10px}.area-shot figcaption{font-weight:700;color:#fff;padding:12px 6px 4px;font-size:16px}</style>
  <div class="wrap">
@@ -487,6 +498,17 @@ const faq=[
 ];
 $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+
+/* VSL: carrega só perto da tela; eventos uma vez por visita */
+(()=>{const v=document.getElementById('vslv');if(!v)return;const box=v.parentElement,btn=box.querySelector('.vsl-play');
+ const load=()=>{if(v.dataset.src){v.poster=v.dataset.poster;v.preload='metadata';v.src=v.dataset.src;delete v.dataset.src}};
+ if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'600px 0px'});o.observe(box)}else load();
+ btn.addEventListener('click',()=>{load();box.classList.add('on');v.muted=false;v.play().catch(()=>{})});
+ const sent={},ev=n=>{if(sent[n])return;sent[n]=1;if(window.fbq)fbq('trackCustom',n)};
+ v.addEventListener('play',()=>{box.classList.add('on');ev('VSLPlay')});
+ v.addEventListener('timeupdate',()=>{const d=v.duration;if(!d)return;const p=v.currentTime/d;if(p>=.25)ev('VSL25');if(p>=.5)ev('VSL50');if(p>=.75)ev('VSL75')});
+ v.addEventListener('ended',()=>ev('VSLComplete'));
+})();
 /* botão fixo: some enquanto qualquer outro botão de compra estiver visível na tela */
 const sticky=document.querySelector('.sticky');
 if(sticky&&'IntersectionObserver' in window){
